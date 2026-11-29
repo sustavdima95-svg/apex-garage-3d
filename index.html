@@ -2988,12 +2988,13 @@ function refreshDamagedSupports(t){
  const best=dirs.map(()=>({d:-Infinity,p:null})),low=Array(12).fill(null);
  body.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.visible||o.userData.glassGone||rigidCrashAncestor(o)||!o.geometry?.attributes.position||!(o.material?.userData?.bodyPaint||o.userData.structural||o.userData.wheelLiner))return;
   const a=o.geometry.attributes.position,m=new T.Matrix4().multiplyMatrices(inv,o.matrixWorld);
-  for(let i=0;i<a.count;i+=2){v.fromBufferAttribute(a,i).applyMatrix4(m);if(!Number.isFinite(v.x+v.y+v.z))continue;
+  for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(m);if(!Number.isFinite(v.x+v.y+v.z))continue;
    const bin=(v.x>=0?6:0)+clamp(Math.floor((v.z/halfL+1)*3),0,5);if(!low[bin]||v.y<low[bin].y)low[bin]=v.clone();
    for(let j=0;j<dirs.length;j++){const d=v.dot(dirs[j]);if(d>best[j].d){best[j].d=d;best[j].p=v.clone()}}
   }
  });
- const points=[...best.map(b=>b.p),...low].filter(Boolean);if(points.length>=8){t.points=points;t.sleep=false;t.quiet=0;}
+ const points=[...best.map(b=>b.p),...low].filter(Boolean);if(points.length>=8)t.points=points;
+ t.sleep=false;t.quiet=0;
  root.userData.supportDirty=false;
 }
 function crashPose(t){
@@ -3070,6 +3071,7 @@ function startTumble(x,z,nx,nz,strike,hit){
   const crush=car.userData.crush||0;if(crush>.12){t.v.multiplyScalar(1-.70*crush);t.w.multiplyScalar(1-.48*crush)}
   t.w.clampLength(0,16);
  }
+ if(lostWheels()||car.userData.supportDirty||(car.userData.crush||0)>.025)refreshDamagedSupports(t);
  crashPose(t);el("upright").hidden=false;
 }
 function poweredWheel(w){return cfg.driveType>=2||(cfg.driveType===0?w.front:!w.front)}
@@ -3102,7 +3104,7 @@ function crashDriveForces(dt,along,side,yaw,steering,gas,brake,driven,fronts,whe
  twist:(rate-yaw)*(1-Math.exp(-dt*3.6))*authority};
 }
 function tumbleStep(dt){
- const t=tumble,missing=lostWheels(),intent=crawlIntent();if(missing&&car.userData.supportDirty&&!dentJobs.length)refreshDamagedSupports(t);const bodyUp=new T.Vector3(0,1,0).applyQuaternion(t.q),canCrawl=missing>0&&missing<4&&bodyUp.y>.75&&wheels.some(w=>w.pivot.parent===car&&poweredWheel(w));
+ const t=tumble,missing=lostWheels(),intent=crawlIntent();if(car.userData.supportDirty&&(!dentJobs.length||t.sleep))refreshDamagedSupports(t);const bodyUp=new T.Vector3(0,1,0).applyQuaternion(t.q),canCrawl=missing>0&&missing<4&&bodyUp.y>.75&&wheels.some(w=>w.pivot.parent===car&&poweredWheel(w));
  const throttle=!engineStopped()&&(keys.has("KeyW")||keys.has("ArrowUp"))&&!walking;
  if(bodyUp.y<.12)t.hasRolled=true;
  if(t.sleep){if(!engineStopped()&&((canCrawl&&intent)||throttle||(!walking&&intent<0&&bodyUp.y>.45))){t.sleep=false;t.quiet=0}else{scrapeTarget=0;speed=vx=vz=0;return}}
@@ -3115,7 +3117,15 @@ function tumbleStep(dt){
  const shapes=t.points.map(local=>({local,tyre:false}));
  for(const w of wheels)if(w.pivot.parent===car){
   // Approximate a tyre as a rounded support: removed wheels contribute no contact.
-  const local=w.pivot.position.clone().addScaledVector(localDown,radius);shapes.push({local,tyre:true,wheel:w});
+  const axle=new T.Vector3(1,0,0).applyQuaternion(w.pivot.quaternion);
+   const axial=localDown.dot(axle),radial=localDown.clone().addScaledVector(axle,-axial),radialDot=radial.length();
+   if(radialDot>.00001)radial.multiplyScalar(1/radialDot);
+   const width=1+.02*cfg.wheelWidth/(radius*.68);
+   // Contact follows the actual rounded tread, not an invisible sphere.
+   let score=-Infinity,offset=0,rim=0;
+   for(const [a,b] of [[.19,1],[.24,.992],[.31,.94],[.34,.83],[.34,.68]]){const f=Math.abs(axial)*a*width+radialDot*b;if(f>score){score=f;offset=a*width;rim=b}}
+   const local=w.pivot.position.clone().addScaledVector(axle,Math.sign(axial)*offset*radius).addScaledVector(radial,rim*radius);
+   shapes.push({local,tyre:true,wheel:w});
  }
  for(const {local,tyre,wheel} of shapes){
   const r=local.clone().sub(t.com).applyQuaternion(t.q),p=t.p.clone().add(r);
@@ -3184,7 +3194,18 @@ function tumbleStep(dt){
   speed=Math.hypot(vx,vz)*(along<-.3?-1:1);car.rotation.set(0,heading,0,'YXZ');
   car.position.y=mapGround(car.position.x,car.position.z,car.position.y);el('upright').hidden=true;return;
  }
- if(!crawling&&grounded&&t.v.length()<.22&&t.w.length()<.18)t.quiet+=dt;else t.quiet=0;
+ // Do not freeze a wreck when its centre of mass is outside the support polygon.
+ const support=contacts.filter(c=>c.ground&&c.depth>=-.018).map(c=>c.r);
+ let stable=false;
+ if(support.length>=3){
+   const angles=support.filter(p=>Math.hypot(p.x,p.z)>.025).map(p=>Math.atan2(p.z,p.x)).sort((a,b)=>a-b);
+   if(angles.length>=3){let gap=angles[0]+2*Math.PI-angles[angles.length-1];for(let i=1;i<angles.length;i++)gap=Math.max(gap,angles[i]-angles[i-1]);stable=gap<Math.PI-.015;}
+ }
+ if(!crawling&&grounded&&(!missing||stable)&&t.v.length()<.22&&t.w.length()<.18)t.quiet+=dt;else t.quiet=0;
+ if(missing&&grounded&&!stable&&t.v.length()<.6&&t.w.length()<.5){
+  const lost=wheels.filter(w=>w.pivot.parent!==car&&w.lastMount);
+  if(lost.length){const target=lost.reduce((a,w)=>a.add(w.lastMount),new T.Vector3()).multiplyScalar(1/lost.length);const arm=target.sub(t.com).applyQuaternion(t.q);t.w.addScaledVector(arm.cross(new T.Vector3(0,-1,0)),dt*.48);}
+ }
  if(t.quiet>.5){
   const bodyUp=new T.Vector3(0,1,0).applyQuaternion(t.q);
   if((car.userData.crush||0)<.68&&!lostWheels()&&bodyUp.y>.998&&Math.abs(bodyUp.x)<.06&&Math.abs(bodyUp.z)<.06){upright()}
@@ -3330,18 +3351,18 @@ function foldPoint(v,c,side=1){
  return v
 }
 function wreckDeformPoint(v,c,side,contact,normal,patch=false){
+ // One non-inverting crush field even in extreme crashes.
  if(contact&&normal){
-    const f=bodyCrushField(v.x,v.y,v.z,contact,normal,halfL,halfW,Math.min(1,c*1.8),patch);
-    const end=Math.abs(normal.z)>=Math.abs(normal.x),span=end?halfL:halfW;
-    const factor=1+c*1.65;v.x+=f[0]*factor;v.y=Math.max(.018,v.y+f[1]*factor);v.z+=f[2]*factor;
-    if(c>=.68&&Math.abs(normal.y)<.7){const p=contactProfile(v.x,v.z,contact,normal,halfL,halfW,1,patch);const global=clamp((c-.68)/.32,0,1);if(end)v.z*=1-.50*global*p.across;else v.x*=1-.48*global*p.across;}
+   const f=bodyCrushField(v.x,v.y,v.z,contact,normal,halfL,halfW,Math.min(1,c*1.8),patch,1.35);
+   v.add(new T.Vector3(...f));
  }else foldPoint(v,c,side);
  return v;
 }
 function foldWreck(c,side=1,contact=null,normal=null,patch=false){
  const body=car.userData.crushBody;if(!body)return;
  dentJobs.length=0;car.updateMatrixWorld(true);
- const inv=body.matrixWorld.clone().invert(),v=new T.Vector3(),directions=[];
+ const inv=car.matrixWorld.clone().invert(),v=new T.Vector3(),directions=[];
+ const increment=clamp((c-(car.userData.crush||0))/Math.max(.15,1-(car.userData.crush||0)),.05,1);
  for(const x of [-1,0,1])for(const y of [-1,0,1])for(const z of [-1,0,1])if(x||y||z)directions.push(new T.Vector3(x,y,z).normalize());
  const support=directions.map(()=>({dot:-Infinity,p:new T.Vector3()}));
  body.traverse(o=>{
@@ -3351,18 +3372,18 @@ function foldWreck(c,side=1,contact=null,normal=null,patch=false){
   const g=o.geometry,a=g.attributes.position,rest=o.userData.accordionRest;
   const solid=o.material?.userData.bodyPaint||o.material?.userData.windshield;
   for(let i=0;i<a.count;i++){
-   v.fromArray(rest,i*3).applyMatrix4(m);
-   wreckDeformPoint(v,c,side,contact,normal,patch);
+   v.fromBufferAttribute(a,i).applyMatrix4(m);
+   wreckDeformPoint(v,increment,side,contact,normal,patch);
    if(solid&&i%3===0)for(let j=0;j<directions.length;j++){const dot=v.dot(directions[j]);if(dot>support[j].dot){support[j].dot=dot;support[j].p.copy(v)}}
    v.applyMatrix4(back);a.setXYZ(i,v.x,v.y,v.z)
   }
-  o.userData.crashRest=a.array.slice();a.needsUpdate=true;g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere()
+  o.userData.crashRest=o.userData.crashRest||rest.slice();a.needsUpdate=true;g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere()
  });
- for(const w of wheels){if(w.pivot.parent!==car)continue;const p=w.pivot,shift=wreckDeformPoint(p.position.clone(),c,side,contact,normal,patch).sub(p.position);
+ for(const w of wheels){if(w.pivot.parent!==car)continue;const p=w.pivot,shift=wreckDeformPoint(p.position.clone(),increment,side,contact,normal,patch).sub(p.position);
   if(shift.length()>radius*.30){const n=normal?normal.clone().applyQuaternion(car.quaternion):new T.Vector3(0,0,-side).applyQuaternion(car.quaternion);releaseWheel(w,n,Math.max(14,c*55));}
  }
  car.userData.crush=c;car.userData.foldSide=side;car.userData.foldSupports=support.filter(p=>Number.isFinite(p.dot)).map(p=>p.p);car.updateMatrixWorld(true);
- if(tumble&&tumble.restPoints)tumble.points=foldSupports(tumble.restPoints,c,side);car.userData.supportDirty=true;
+ car.userData.supportDirty=true;if(tumble)refreshDamagedSupports(tumble);
 }
 function foldSupports(rest,c,side){
  const sampled=car.userData.foldSupports||[];return sampled.length>=8?sampled.map(p=>p.clone()):rest.map(p=>foldPoint(p.clone(),c,side))
@@ -3385,21 +3406,28 @@ function contactProfile(x,z,c,n,L,W,severity,patch){
  const spread=span*(.20+.40*Math.sqrt(severity));
  return {across:Math.exp(-1.7*(outside/Math.max(.06,spread))**2),coverage,mid:(lo+hi)*.5,coord};
 }
-function bodyCrushField(x,y,z,c,n,L,W,severity,pointStrike){
+function bodyCrushField(x,y,z,c,n,L,W,severity,pointStrike,extreme=1){
  const end=Math.abs(n.z)>=Math.abs(n.x)&&Math.abs(n.z)>=Math.abs(n.y),side=!end&&Math.abs(n.x)>=Math.abs(n.y);
  const dx=x-c.x,dy=y-c.y,dz=z-c.z,along=dx*n.x+dy*n.y+dz*n.z;
- const span=end?W:side?L:Math.max(W,L*.60),normalSpan=end?L:side?W:1.15;
- const range=normalSpan*(.35+.64*Math.sqrt(severity)),vertical=end||side?(.66+.65*Math.sqrt(severity)):L*(.58+.35*severity);
+ const span=end?L:side?W:1.15;
  const p=contactProfile(x,z,c,n,L,W,severity,pointStrike);
  const transverse=end||side?p.across:Math.exp(-1.5*(dx/(W*.75))**2-1.5*(dz/(L*.7))**2);
- const weight=transverse*Math.exp(-1.25*(along/range)**2-.7*(dy/vertical)**2);
- const force=1.5*Math.min(normalSpan*.65,1.30)*Math.pow(severity,.68)*weight;
- const bend=Math.sin(along*6.1+dy*2.4)*.06*force;
+ const vertical=end||side?(.66+.65*Math.sqrt(severity)):1.15;
+ const coverage=transverse*((end||side)?Math.exp(-.7*(dy/vertical)**2):1);
+ // Bounded axial compression keeps the leading surface from crossing the
+ // deeper structure. Sharp transverse folds represent buckled sheet metal.
+ const zone=span*(.75+.70*Math.sqrt(severity))*(extreme>1?1.12:1);
+ const depth=Math.max(0,along),u=clamp(depth/Math.max(.05,zone),0,1);
+ const travel=zone*Math.min(.61,.46*extreme*Math.pow(severity,.68));
+ const force=travel*(1-u)*(1-u)*(1+2*u)*coverage;
+ const crease=Math.sin(depth*15.0+.45*Math.sin(x*5+z*2))*force*.075;
+ const ridge=Math.tanh(3*Math.sin(depth*9.5+dy*1.3))*force*.095;
  let a=n.x*force,b=n.y*force,d=n.z*force;
- // A flat hit shortens both rails; no artificial pinch toward the middle.
- if(end){a+=Math.sign(x)*force*.055;b+=force*.14+bend;}
- else if(side){d+=Math.sign(z-c.z)*force*.035;b+=force*.10+bend;}
- return [a,b,d];
+ if(end){a+=Math.tanh(x/Math.max(.12,W*.45))*ridge;b+=force*.09+crease;}
+ else if(side){d+=Math.tanh(dz/Math.max(.15,L*.45))*ridge;b+=force*.08+crease;}
+ else {a+=Math.tanh(dx/Math.max(.15,W*.45))*ridge;d+=crease;}
+ const secondary=a*n.x+b*n.y+d*n.z-force;
+ return [a-secondary*n.x,b-secondary*n.y,d-secondary*n.z];
 }
 function* deformBodyImpact(root,c,n,severity,pointStrike,candidates){
  const v=new T.Vector3(),rest=new T.Vector3(),shift=new T.Vector3();
@@ -3415,13 +3443,13 @@ function* deformBodyImpact(root,c,n,severity,pointStrike,candidates){
    v.fromBufferAttribute(a,i).applyMatrix4(m);
    const f=bodyCrushField(v.x,v.y,v.z,c,n,halfL,halfW,severity,pointStrike);
    if(Math.abs(f[0])+Math.abs(f[1])+Math.abs(f[2])<.0008)continue;
-   v.x+=f[0];v.y=Math.max(.025,v.y+f[1]);v.z+=f[2];
+   v.x+=f[0];v.y+=f[1];v.z+=f[2];
    rest.fromArray(original,i*3).applyMatrix4(m);
    shift.copy(v).sub(rest).clampLength(0,Math.abs(n.z)>=Math.abs(n.x)?halfL*.825:halfW*.95);
    v.copy(rest).add(shift).applyMatrix4(inv);a.setXYZ(i,v.x,v.y,v.z);changed=true;
   }
   if(root!==car||!attachedToCar(o)){g.dispose();continue;}
-  if(changed){o.userData.crashRest=original;a.needsUpdate=true;g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();o.geometry=g;src.dispose();}
+  if(changed){o.userData.crashRest=original;a.needsUpdate=true;g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();o.geometry=g;src.dispose();root.userData.supportDirty=true;}
   else g.dispose();yield;
  }
 }
@@ -3436,7 +3464,7 @@ function resolveInternalImpact(velocity,center,n,worldNormal,severity,pointStrik
   part.o.updateWorldMatrix(true,true);
   const m=new T.Matrix4().multiplyMatrices(inv,part.o.matrixWorld),actual=part.bounds.clone().applyMatrix4(m),pos=actual.getCenter(new T.Vector3());
   if(!part.supportRest){part.supportRest=supportCorners(actual);part.supportNow=part.supportRest.map(v=>v.clone());}
-  const before=part.supportNow.map(v=>v.clone()),previousBox=supportBox(before),next=fold?part.supportRest.map(v=>wreckDeformPoint(v.clone(),fold,foldSide,center,n,pointStrike)):before.map(v=>{
+  const before=part.supportNow.map(v=>v.clone()),previousBox=supportBox(before),next=fold?before.map(v=>wreckDeformPoint(v.clone(),clamp((fold-(car.userData.crush||0))/Math.max(.15,1-(car.userData.crush||0)),.05,1),foldSide,center,n,pointStrike)):before.map(v=>{
    const f=bodyCrushField(v.x,v.y,v.z,center,n,halfL,halfW,severity,pointStrike);return v.clone().add(new T.Vector3(...f));});
   const after=supportBox(next),target=after.getCenter(new T.Vector3()),shift=target.clone().sub(previousBox.getCenter(new T.Vector3()));
   const delta=pos.clone().sub(center),along=delta.dot(n),lateral=Math.sqrt(Math.max(0,delta.lengthSq()-along*along));
@@ -3611,7 +3639,8 @@ function resolveWheelMounts(velocity,center,localNormal,worldNormal,severity,pat
 function releaseWheel(w,normal,energy){
  if(w.pivot.parent!==car)return;
  car.updateMatrixWorld(true);
- const p=w.pivot,center=p.getWorldPosition(new T.Vector3());car.userData.supportDirty=true;
+ const p=w.pivot,center=p.getWorldPosition(new T.Vector3());w.lastMount=p.position.clone();car.userData.supportDirty=true;
+ if(tumble){tumble.sleep=false;tumble.quiet=0;tumble.wheelTime=0;}
  const loose=group(track);loose.position.copy(center);loose.updateWorldMatrix(true,false);loose.attach(p);
  // The complete tyre/rim assembly is kept at its original size. Clone resources so
  // disposing the loose wheel cannot invalidate materials still used by the car.
@@ -3635,9 +3664,9 @@ function releasePanel(part,normal,energy){
  const bounds=part.bounds.clone().applyMatrix4(o.matrixWorld);
  const kick=part.internal?Math.min(8,energy*.16):.8;
  const carry=new T.Vector3(normal.x*kick+(Math.random()-.5)*kick,part.internal?1.2+Math.random()*Math.min(4,energy*.08):.35+Math.random()*.55,normal.z*kick+(Math.random()-.5)*kick);
- if(part.internal){carry.x+=vx*.82;carry.z+=vz*.82;carry.y+=Math.max(-2,airY||0)*.5;updateMechanicalHealth();}
+ const inherited=tumble?tumble.v:new T.Vector3(vx,airY||0,vz);carry.addScaledVector(inherited,part.internal?.82:.70);if(part.internal)updateMechanicalHealth();
  const axis=new T.Vector3(normal.z,.35+Math.random()*.4,-normal.x).normalize();
- if(energy>25){if(!part.internal)loose.scale.multiplyScalar(.72);for(let i=0;i<5&&debris.length<90;i++){const shard=mesh(track,new T.TetrahedronGeometry(.025+Math.random()*.045),material(i%2?0x323940:0xaacbd7,.48,.32));shard.position.copy(center);debris.push({o:shard,dx:(Math.random()-.5)*1.4,dy:.2+Math.random()*.9,dz:(Math.random()-.5)*1.4,spin:Math.random()*5,floor:.045})}}
+ if(energy>25){for(let i=0;i<5&&debris.length<90;i++){const shard=mesh(track,new T.TetrahedronGeometry(.025+Math.random()*.045),material(i%2?0x323940:0xaacbd7,.48,.32));shard.position.copy(center);debris.push({o:shard,dx:(Math.random()-.5)*1.4,dy:.2+Math.random()*.9,dz:(Math.random()-.5)*1.4,spin:Math.random()*5,floor:.045})}}
  debris.push({o:loose,dx:carry.x,dy:carry.y,dz:carry.z,assembly:true,spin:Math.min(3,energy*.08),axis,floor:Math.max(.015,center.y-bounds.min.y+.015)});
  damage=clamp(damage+Math.min(.08,energy*.002)*1.2,0,1);el("repair").hidden=false;transient("hit",Math.min(.55,energy*.027),.12)
 }
@@ -3890,7 +3919,7 @@ function driveStep(dt){
    tumbleStep(dt);return
   }
   car.position.y=vertical.y;airY=vertical.vy;groundedDrive=vertical.grounded;
-  if(vertical.landing>6){landingCompression(vertical.landing);impact(vertical.landing*.95,0,0,new T.Vector3(0,.26,0),1);if((car.userData.crush||0)>=.68){startTumble(x,z,0,0,null,0);return}damage=clamp(damage+(vertical.landing-6)*.008,0,1);el("repair").hidden=false}
+  if(vertical.landing>6){landingCompression(vertical.landing);impact(vertical.landing*.95,0,0,new T.Vector3(0,.26,0),1);if(lostWheels()||(car.userData.crush||0)>=.68){startTumble(x,z,0,0,null,0);return}damage=clamp(damage+(vertical.landing-6)*.008,0,1);el("repair").hidden=false}
   const fore=wheelGround(fx,fz,car.position.y),aft=wheelGround(bx,bz,car.position.y);
   const pitch=groundedDrive?clamp(-Math.atan2(fore-aft,halfL*1.30),-.65,.65):clamp(-Math.atan2(airY,Math.max(3,Math.abs(speed))),-.55,.55);car.rotation.x+=(pitch-car.rotation.x)*(1-Math.exp(-dt*(groundedDrive?7:1.6)));
  }
