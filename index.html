@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Apex Garage 3D">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Apex Garage 3D — Apex Garage 3D 1.8.1 · AI Edition</title>
+<title>Apex Garage 3D — 1.8.3</title>
 <script>
 try {
  const nativeApp=/ApexGarageMobile/i.test(navigator.userAgent);
@@ -4002,7 +4002,7 @@ function modal(open){
 }
 el("download").onclick=()=>modal(true);
 el("modalPlay").onclick=()=>{modal(false);openGameMode()};
-el("modalApp").onclick=()=>{el("choice").hidden=true;el("platforms").hidden=false;el("modalTitle").textContent="Выбери свою систему";el("message").textContent="Windows, Linux или macOS";el("platforms").querySelector("button").focus()};
+el("modalApp").onclick=()=>{el("choice").hidden=true;el("platforms").hidden=false;el("modalTitle").textContent="Выбери свою систему";el("message").textContent="Windows, Linux, macOS, Android или iPhone";el("platforms").querySelector("button").focus()};
 document.querySelectorAll("[data-system]").forEach(button=>button.onclick=()=>{const platform=button.dataset.system,base="https://github.com/sustavdima95-svg/apex-garage-3d/releases/latest/download/";el("downloadNotice").hidden=true;if(platform==="android"||platform==="ios"){
   const wrap=el("message");wrap.replaceChildren();
   if(platform==="android"){
