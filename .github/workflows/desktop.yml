@@ -9,15 +9,16 @@ on:
       - scripts/desktop-page.cjs
       - scripts/bundle-ai.py
       - AI/**
+      - mobile/**
       - .github/workflows/desktop.yml
   workflow_dispatch:
 concurrency:
-  group: desktop-release
+  group: apex-183-release
   cancel-in-progress: true
 permissions:
   contents: write
 jobs:
-  build:
+  desktop:
     strategy:
       fail-fast: false
       matrix:
@@ -51,11 +52,53 @@ jobs:
       - run: python scripts/bundle-ai.py
       - uses: actions/upload-artifact@v4
         with:
-          name: apex-${{ matrix.platform }}-${{ matrix.arch }}
+          name: apex-desktop-${{ matrix.platform }}-${{ matrix.arch }}
           path: release/*.zip
           if-no-files-found: error
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Install Android SDK 35
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build installable Android APK
+        working-directory: mobile/android/ApexGarage3D
+        run: gradle :app:assembleDebug --no-daemon
+      - name: Name Android download
+        run: |
+          mkdir -p release
+          cp mobile/android/ApexGarage3D/app/build/outputs/apk/debug/app-debug.apk release/ApexGarage3D-android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apex-android
+          path: release/ApexGarage3D-android.apk
+          if-no-files-found: error
+  ios-source:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build iOS Simulator game
+        run: xcodebuild -project mobile/ios/ApexGarage3D/ApexGarage3D.xcodeproj -scheme ApexGarage3D -sdk iphonesimulator -configuration Release CODE_SIGNING_ALLOWED=NO -derivedDataPath "$RUNNER_TEMP/apex-ios" build
+      - name: Package iOS Xcode project source
+        run: |
+          mkdir -p release
+          cd mobile/ios
+          zip -qr ../../release/ApexGarage3D-iOS-Xcode.zip ApexGarage3D
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apex-ios-source
+          path: release/ApexGarage3D-iOS-Xcode.zip
+          if-no-files-found: error
   release:
-    needs: build
+    needs: [desktop, android, ios-source]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -63,16 +106,17 @@ jobs:
           pattern: apex-*
           path: collected
           merge-multiple: true
-      - name: Publish downloadable archives
+      - name: Publish 1.8.3 assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          title="Apex Garage 3D 1.8.2 — Driving, graphics and gameplay improvements"
-          notes="Improved road and bridge contact, landing, collision recovery, local deformation, lighting, slope drag, brake heat and gameplay. Includes the local AI setup guide and launchers. Windows x64, Linux x64, macOS Intel and Apple Silicon builds."
-          if gh release view v1.8.2 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload v1.8.2 collected/*.zip --clobber --repo "$GITHUB_REPOSITORY"
-            gh release edit v1.8.2 --latest --title "$title" --notes "$notes" --repo "$GITHUB_REPOSITORY"
+          test "$(find collected -maxdepth 1 -type f | wc -l)" -eq 6
+          title="Apex Garage 3D 1.8.3 — Mobile and desktop"
+          notes="Windows, Linux, macOS desktop ZIPs and an Android APK. iPhone: open https://sustavdima95-svg.github.io/apex-garage-3d/ in Safari and use Share > Add to Home Screen to install the full-screen web app. iOS Xcode sources are provided; a device IPA requires Apple code signing. Mobile AI designer can download the Qwen2.5 0.5B WebGPU model on compatible phones. Desktop AI launchers remain bundled; models download separately. The Android APK is debug-signed for testing; reinstall may be needed for future updates."
+          if gh release view v1.8.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.8.3 collected/* --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit v1.8.3 --latest --title "$title" --notes "$notes" --repo "$GITHUB_REPOSITORY"
           else
-            gh release create v1.8.2 collected/*.zip --target "$GITHUB_SHA" --latest --title "$title" --notes "$notes" --repo "$GITHUB_REPOSITORY"
+            gh release create v1.8.3 collected/* --target "$GITHUB_SHA" --latest --title "$title" --notes "$notes" --repo "$GITHUB_REPOSITORY"
           fi

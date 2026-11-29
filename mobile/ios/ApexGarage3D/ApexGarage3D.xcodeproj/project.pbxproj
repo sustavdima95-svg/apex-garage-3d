@@ -1,0 +1,31 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  A10000000000000000000000 /* Project */ = {isa = PBXProject; attributes = { LastUpgradeCheck = 1600; }; buildConfigurationList = A80000000000000000000000; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en, Base); mainGroup = A20000000000000000000000; productRefGroup = A30000000000000000000000; projectDirPath = ""; projectRoot = ""; targets = (A40000000000000000000000); };
+  A20000000000000000000000 /* Main */ = {isa = PBXGroup; children = (A50000000000000000000000, A30000000000000000000000); sourceTree = "<group>"; };
+  A30000000000000000000000 /* Products */ = {isa = PBXGroup; children = (B10000000000000000000000); name = Products; sourceTree = "<group>"; };
+  A50000000000000000000000 /* App */ = {isa = PBXGroup; children = (B20000000000000000000000, B30000000000000000000000, B40000000000000000000000, B50000000000000000000000); path = ApexGarage3D; sourceTree = "<group>"; };
+  B10000000000000000000000 /* App product */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ApexGarage3D.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  B20000000000000000000000 /* Swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+  B30000000000000000000000 /* HTML */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+  B40000000000000000000000 /* Assets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+  B50000000000000000000000 /* Plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+  C10000000000000000000000 /* Swift build */ = {isa = PBXBuildFile; fileRef = B20000000000000000000000; };
+  C20000000000000000000000 /* HTML build */ = {isa = PBXBuildFile; fileRef = B30000000000000000000000; };
+  C30000000000000000000000 /* Assets build */ = {isa = PBXBuildFile; fileRef = B40000000000000000000000; };
+  A40000000000000000000000 /* Target */ = {isa = PBXNativeTarget; buildConfigurationList = A90000000000000000000000; buildPhases = (D10000000000000000000000, D20000000000000000000000, D30000000000000000000000); buildRules = (); dependencies = (); name = ApexGarage3D; productName = ApexGarage3D; productReference = B10000000000000000000000; productType = "com.apple.product-type.application"; };
+  D10000000000000000000000 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (C10000000000000000000000); runOnlyForDeploymentPostprocessing = 0; };
+  D20000000000000000000000 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  D30000000000000000000000 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (C20000000000000000000000, C30000000000000000000000); runOnlyForDeploymentPostprocessing = 0; };
+  A80000000000000000000000 /* Project configs */ = {isa = XCConfigurationList; buildConfigurations = (E10000000000000000000000, E20000000000000000000000); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  A90000000000000000000000 /* Target configs */ = {isa = XCConfigurationList; buildConfigurations = (E30000000000000000000000, E40000000000000000000000); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  E10000000000000000000000 = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 15.0; }; name = Debug; };
+  E20000000000000000000000 = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 15.0; }; name = Release; };
+  E30000000000000000000000 = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 183; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = ApexGarage3D/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 15.0; MARKETING_VERSION = 1.8.3; PRODUCT_BUNDLE_IDENTIFIER = com.apexgarage.mobile; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; SUPPORTS_MACCATALYST = NO; SUPPORTED_PLATFORMS = "iphonesimulator iphoneos"; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+  E40000000000000000000000 = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 183; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = ApexGarage3D/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 15.0; MARKETING_VERSION = 1.8.3; PRODUCT_BUNDLE_IDENTIFIER = com.apexgarage.mobile; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; SUPPORTS_MACCATALYST = NO; SUPPORTED_PLATFORMS = "iphonesimulator iphoneos"; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+ };
+ rootObject = A10000000000000000000000;
+}

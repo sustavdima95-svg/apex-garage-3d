@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Apex Garage 3D",
+  "short_name": "Apex Garage",
+  "description": "Тюнинг, гонки и тест-драйв машин на телефоне",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#10151b",
+  "theme_color": "#101319",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

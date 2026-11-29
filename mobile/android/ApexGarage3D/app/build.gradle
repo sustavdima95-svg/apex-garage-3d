@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'com.apexgarage.mobile'
+ compileSdk 35
+ defaultConfig {
+  applicationId 'com.apexgarage.mobile'
+  minSdk 26
+  targetSdk 35
+  versionCode 183
+  versionName '1.8.3'
+ }
+ compileOptions {
+  sourceCompatibility JavaVersion.VERSION_17
+  targetCompatibility JavaVersion.VERSION_17
+ }
+ buildTypes { release { minifyEnabled false } }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.13.0' }
