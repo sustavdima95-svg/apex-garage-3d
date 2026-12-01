@@ -1,12 +1,12 @@
-# Apex Garage 3D 1.8.3
+# Apex Garage 3D 1.8.4
 
-Create, tune and race cars. The 1.8.3 release adds touch controls, an Android app, an installable iOS web app and a mobile AI car designer.
+Create, tune and race cars. Version 1.8.4 fixes vehicle collision, deformation, bridge support, door and mirror impacts, and braking. Solaris LSR and Phantom X-3000 have built-in brakes with three and five times the strongest normal brake force respectively. See RELEASE_NOTES_1.8.4.md for details.
 
 ## Play and install
 
 - Browser and iPhone: https://sustavdima95-svg.github.io/apex-garage-3d/
 - On iPhone open the site in Safari, tap Share > Add to Home Screen, then launch the new icon. This is an installable web app, not a signed IPA.
-- On Android download `ApexGarage3D-android.apk` from the v1.8.3 GitHub Release. The Android Studio project is in `mobile/android/ApexGarage3D`.
+- On Android download `ApexGarage3D-android.apk` from the v1.8.4 GitHub Release. The Android Studio project is in `mobile/android/ApexGarage3D`.
 - On Windows, Linux or macOS download the corresponding release ZIP and run the enclosed application.
 - iOS Xcode sources are in `mobile/ios/ApexGarage3D` and the `ApexGarage3D-iOS-Xcode.zip` release asset. A signed IPA requires an Apple developer signing profile and is not provided.
 

@@ -13,7 +13,7 @@ on:
       - .github/workflows/desktop.yml
   workflow_dispatch:
 concurrency:
-  group: apex-183-release
+  group: apex-184-release
   cancel-in-progress: true
 permissions:
   contents: write
@@ -103,22 +103,23 @@ jobs:
     needs: [desktop, android, ios-source]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           pattern: apex-*
           path: collected
           merge-multiple: true
-      - name: Publish 1.8.3 assets
+      - name: Publish 1.8.4 assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$(find collected -maxdepth 1 -type f | wc -l)" -eq 6
-          title="Apex Garage 3D 1.8.3 — Mobile and desktop"
-          notes="Windows, Linux, macOS desktop ZIPs and an Android APK. iPhone: open https://sustavdima95-svg.github.io/apex-garage-3d/ in Safari and use Share > Add to Home Screen to install the full-screen web app. iOS Xcode sources are provided; a device IPA requires Apple code signing. Mobile AI designer can download the Qwen2.5 0.5B WebGPU model on compatible phones. Desktop AI launchers remain bundled; models download separately. The Android APK is debug-signed for testing; reinstall may be needed for future updates."
-          if gh release view v1.8.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload v1.8.3 collected/* --clobber --repo "$GITHUB_REPOSITORY"
-            gh release edit v1.8.3 --latest --title "$title" --notes "$notes" --repo "$GITHUB_REPOSITORY"
+          title="Apex Garage 3D 1.8.4 — Major bug fixes"
+          notes_file="RELEASE_NOTES_1.8.4.md"
+          if gh release view v1.8.4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.8.4 collected/* --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit v1.8.4 --latest --title "$title" --notes-file "$notes_file" --repo "$GITHUB_REPOSITORY"
           else
-            gh release create v1.8.3 collected/* --target "$GITHUB_SHA" --latest --title "$title" --notes "$notes" --repo "$GITHUB_REPOSITORY"
+            gh release create v1.8.4 collected/* --target "$GITHUB_SHA" --latest --title "$title" --notes-file "$notes_file" --repo "$GITHUB_REPOSITORY"
           fi
