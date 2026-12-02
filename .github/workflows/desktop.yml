@@ -18,7 +18,10 @@ concurrency:
 permissions:
   contents: write
 jobs:
+  smoke:
+    uses: ./.github/workflows/smoke.yml
   desktop:
+    needs: smoke
     strategy:
       fail-fast: false
       matrix:
@@ -56,6 +59,7 @@ jobs:
           path: release/*.zip
           if-no-files-found: error
   android:
+    needs: smoke
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -88,6 +92,7 @@ jobs:
           path: release/ApexGarage3D-android.apk
           if-no-files-found: error
   ios-source:
+    needs: smoke
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
