@@ -52,7 +52,7 @@ public final class MainActivity extends Activity {
   settings.setAllowContentAccess(false);
   settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   settings.setMediaPlaybackRequiresUserGesture(false);
-  settings.setUserAgentString(settings.getUserAgentString() + " ApexGarageMobile/1.8.5");
+  settings.setUserAgentString(settings.getUserAgentString() + " ApexGarageMobile/1.9.0");
   setContentView(browser);
   browser.loadUrl(LOCAL);
  }
