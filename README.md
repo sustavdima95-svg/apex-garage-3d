@@ -1,12 +1,12 @@
-# Apex Garage 3D 1.8.5
+# Apex Garage 3D 1.9.0
 
-Build, tune and race cars. Version 1.8.5 adds crash replays and photo mode, independent detached wheels, stronger speed-scaled damage, breakable bridge railings, and updated bridge handling. The 1.8.4 vehicle brakes and fixes remain included. See RELEASE_NOTES_1.8.5.md.
+Build, tune and race cars. Version 1.9.0 adds a touch-friendly track editor, maps from 1 to 10 km square, fullscreen mode, and physics and bridge collision fixes. See RELEASE_NOTES_1.9.0.md.
 
 ## Play and install
 
 - Browser and iPhone: https://sustavdima95-svg.github.io/apex-garage-3d/
 - On iPhone, open the site in Safari and use Share > Add to Home Screen. This is a web app; no signed IPA is distributed.
-- Android: download `ApexGarage3D-android.apk` from the v1.8.5 Release. The APK is debug signed for testing. If its signing key differs from an earlier install, you may need to uninstall that version first.
+- Android: download `ApexGarage3D-android.apk` from the v1.9.0 Release. The APK is debug signed for testing. If its signing key differs from an earlier install, you may need to uninstall that version first.
 - Windows, Linux and macOS: download the ZIP for your operating system from the Release and run the enclosed app. macOS ZIPs are unsigned, so macOS may require explicit approval to open.
 - iOS Xcode source: `ApexGarage3D-iOS-Xcode.zip`. Running it on an iPhone requires Apple code signing in Xcode. CI builds the unsigned simulator app only.
 
