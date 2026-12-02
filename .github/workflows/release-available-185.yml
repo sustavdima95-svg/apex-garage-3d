@@ -1,4 +1,4 @@
-name: Publish available 1.8.5 builds
+name: Publish available 1.8.5.1 builds
 on:
   push:
     branches: [main]
@@ -18,20 +18,20 @@ jobs:
           set -euo pipefail
           mkdir -p collected
           for name in apex-desktop-win-x64 apex-desktop-linux-x64 apex-android; do
-            gh run download 46791915378 --repo "$GITHUB_REPOSITORY" --name "$name" --dir collected
+            gh run download 46797663480 --repo "$GITHUB_REPOSITORY" --name "$name" --dir collected
           done
           test -s collected/ApexGarage3D-win-x64.zip
           test -s collected/ApexGarage3D-Linux-x64.zip
           test -s collected/ApexGarage3D-android.apk
           cd mobile/ios
           zip -qr ../../collected/ApexGarage3D-iOS-Xcode.zip ApexGarage3D
-      - name: Publish available files to v1.8.5
+      - name: Publish available files to v1.8.5.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view v1.8.5 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload v1.8.5 collected/* --clobber --repo "$GITHUB_REPOSITORY"
+          if gh release view v1.8.5.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.8.5.1 collected/* --clobber --repo "$GITHUB_REPOSITORY"
           else
-            gh release create v1.8.5 collected/* --target "$GITHUB_SHA" --latest --title "Apex Garage 3D 1.8.5 — Bridge physics and mobile improvements" --notes-file RELEASE_NOTES_1.8.5.md --repo "$GITHUB_REPOSITORY"
+            gh release create v1.8.5.1 collected/* --target "$GITHUB_SHA" --latest --title "Apex Garage 3D 1.8.5.1 — Bridge physics and mobile improvements" --notes-file RELEASE_NOTES_1.8.5.1.md --repo "$GITHUB_REPOSITORY"
           fi

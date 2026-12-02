@@ -1,4 +1,4 @@
-name: Build macOS ZIP fallback for 1.8.5
+name: Build macOS ZIP fallback for 1.8.5.1
 on:
   push:
     branches: [main]
@@ -24,10 +24,10 @@ jobs:
       - run: node scripts/desktop-page.cjs
       - run: npx electron-builder --mac zip --${{ matrix.arch }} --publish never
       - run: python scripts/bundle-ai.py
-      - name: Attach macOS ZIP to 1.8.5
+      - name: Attach macOS ZIP to 1.8.5.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test -s release/ApexGarage3D-mac-${{ matrix.arch }}.zip
-          gh release upload v1.8.5 release/ApexGarage3D-mac-${{ matrix.arch }}.zip --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload v1.8.5.1 release/ApexGarage3D-mac-${{ matrix.arch }}.zip --clobber --repo "$GITHUB_REPOSITORY"
