@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Apex Garage 3D">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Apex Garage 3D — 1.8.4</title>
+<title>Apex Garage 3D — 1.8.5</title>
 <script>
 try {
  const nativeApp=/ApexGarageMobile/i.test(navigator.userAgent);
@@ -69,6 +69,8 @@ html[data-mobile=true] .touch [data-key=KeyW]{width:clamp(82px,10vw,112px);heigh
 html[data-mobile=true] .touch [data-key=KeyS]{width:clamp(76px,9vw,102px);height:clamp(100px,20vh,145px);background:linear-gradient(155deg,#f2b4a1,#ba5544);border-color:#ffd2bb;color:#351a16;font-size:15px}
 html[data-mobile=true] .touch [data-key=ShiftLeft]{background:#425fd1e8;border-color:#99b4ff}
 html[data-mobile=true] .touch [data-key=Space]{background:#354351e8}
+html[data-mobile=true] .touch .steerControls{position:relative;display:flex;flex-wrap:nowrap;align-items:end;gap:4px;padding-top:57px}
+html[data-mobile=true] .touch .steerControls [data-key=Space]{position:absolute;top:0;right:0;min-width:76px;width:clamp(76px,10vw,108px);height:50px;min-height:50px;padding:4px;font-size:12px;white-space:normal}
 html[data-mobile=true] .touch button.is-held{transform:scale(.94);filter:brightness(1.24)}
 html[data-mobile=true] .mobileDriveActions{position:absolute;z-index:8;top:53px;right:max(8px,env(safe-area-inset-right));display:block}
 html[data-mobile=true] .mobileDriveActions>button{padding:8px 12px;font-size:12px;background:#17222ce8}
@@ -90,15 +92,21 @@ html[data-mobile=true] button,html[data-mobile=true] select{touch-action:manipul
 #deviceDialog h2{margin:4px 0 8px}#deviceDialog p{color:#bdc8d3}
 #deviceDialog .deviceChoices{display:grid;grid-template-columns:1fr 1fr;gap:10px}#deviceDialog .deviceChoices button{min-height:68px}
 @media(max-width:650px){html[data-mobile=true] #home .hero{top:10%}html[data-mobile=true] #home .actions{bottom:23%;flex-direction:column;align-items:center}html[data-mobile=true] #home .actions button{width:min(78vw,290px)}#deviceDialog .deviceChoices{grid-template-columns:1fr}}
-@media(orientation:portrait){html[data-mobile=true] #drive .mobileDriveActions{top:53px}html[data-mobile=true] #drive #raceHUD{top:120px!important;width:44vw!important;right:7px;left:auto!important;transform:none!important}html[data-mobile=true] .touch{gap:2px}html[data-mobile=true] .touch>div{gap:4px}html[data-mobile=true] .touch>div:last-child{flex-wrap:wrap;justify-content:end;max-width:57vw}html[data-mobile=true] .touch [data-key=KeyA],html[data-mobile=true] .touch [data-key=KeyD]{width:clamp(55px,17vw,75px);height:74px}html[data-mobile=true] .touch [data-key=KeyS]{width:68px;height:102px}html[data-mobile=true] .touch [data-key=KeyW]{width:72px;height:115px}html[data-mobile=true] .touch [data-key=Space],html[data-mobile=true] .touch [data-key=ShiftLeft]{min-width:46px;min-height:48px;font-size:10px}html[data-mobile=true] .hud{bottom:134px}}
+@media(orientation:portrait){html[data-mobile=true] #drive .mobileDriveActions{top:53px}html[data-mobile=true] #drive #raceHUD{top:120px!important;width:44vw!important;right:7px;left:auto!important;transform:none!important}html[data-mobile=true] .touch{gap:2px}html[data-mobile=true] .touch>div{gap:4px}html[data-mobile=true] .touch>div:last-child{flex-wrap:wrap;justify-content:end;max-width:57vw}html[data-mobile=true] .touch [data-key=KeyA],html[data-mobile=true] .touch [data-key=KeyD]{width:clamp(55px,17vw,75px);height:74px}html[data-mobile=true] .touch [data-key=KeyS]{width:68px;height:102px}html[data-mobile=true] .touch [data-key=KeyW]{width:72px;height:115px}html[data-mobile=true] .touch [data-key=Space],html[data-mobile=true] .touch [data-key=ShiftLeft]{min-width:46px;min-height:48px;font-size:10px}html[data-mobile=true] .touch .steerControls [data-key=Space]{width:75px;min-width:75px;height:50px;min-height:50px}html[data-mobile=true] .hud{bottom:134px}}
+/* Compact race navigator at the left safe edge on phones only. */
+html[data-mobile=true] #drive #raceHUD{left:max(2px,env(safe-area-inset-left))!important;right:auto!important;transform:none!important;width:min(160px,31vw)!important;padding:4px!important;font-size:9px!important}
+html[data-mobile=true] #drive #raceMap{width:min(145px,100%)!important;height:31px!important;max-height:31px!important;margin-top:3px!important}
+html[data-mobile=true] #drive #raceProgress{font-size:9px!important;margin:2px 0!important}
+html[data-mobile=true] #drive #raceHint{font-size:8px!important}
+html[data-mobile=true] #drive #raceBar{height:6px}
 </style>
 </head>
 <body>
 <div id="loading" hidden style="position:fixed;inset:0;z-index:20;background:#10161d;display:grid;place-items:center"><div style="width:min(340px,80vw)"><div class="brand"><i class="mark"></i> APEX / GARAGE</div><p id="loadingText">Запуск игры</p><progress id="loadBar" max="100" value="0" style="width:80%;accent-color:#d4ff45"></progress> <b id="loadPct">0%</b></div></div><script>if(document.documentElement.dataset.desktop)document.getElementById("loading").hidden=false;</script><div id="viewport" aria-label="Трёхмерный автомобиль"></div>
 <header class="top"><div class="brand"><i class="mark"></i> APEX / GARAGE</div><div class="controls"><button id="sound" aria-pressed="true">Выключить звук</button><button id="openCodes" type="button">⌘ Коды</button><button id="openAI" type="button">✦ ИИ-мастерская</button><span class="status" id="locationName">Автостудия</span></div></header>
-<dialog id="deviceDialog" aria-labelledby="deviceTitle"><div class="eyebrow">APEX / GARAGE MOBILE</div><h2 id="deviceTitle">На чём играешь?</h2><p>Выбери удобный интерфейс. Поменять его можно на главном экране.</p><div class="deviceChoices"><button type="button" class="primary" data-device="phone">📱 Телефон · сенсорное управление</button><button type="button" data-device="computer">🖥️ Компьютер · клавиатура</button></div></dialog><main id="home"><div class="hero"><div class="eyebrow">Конструктор автомобилей</div><h1>APEX GARAGE <span>3D</span></h1></div><div class="actions"><button type="button" id="deviceSwitch" title="Сменить устройство">📱 / 🖥️</button><button class="primary" id="play">Играть</button><button id="download">↓ Скачать приложение</button></div><div class="foot mono"><span id="heroSpec"></span><span>Beta 14 Ultimate Edition · 1.8.4</span></div></main>
+<dialog id="deviceDialog" aria-labelledby="deviceTitle"><div class="eyebrow">APEX / GARAGE MOBILE</div><h2 id="deviceTitle">На чём играешь?</h2><p>Выбери удобный интерфейс. Поменять его можно на главном экране.</p><div class="deviceChoices"><button type="button" class="primary" data-device="phone">📱 Телефон · сенсорное управление</button><button type="button" data-device="computer">🖥️ Компьютер · клавиатура</button></div></dialog><main id="home"><div class="hero"><div class="eyebrow">Конструктор автомобилей</div><h1>APEX GARAGE <span>3D</span></h1></div><div class="actions"><button type="button" id="deviceSwitch" title="Сменить устройство">📱 / 🖥️</button><button class="primary" id="play">Играть</button><button id="download">↓ Скачать приложение</button></div><div class="foot mono"><span id="heroSpec"></span><span>Beta 15 · 1.8.5</span></div></main>
 <section id="garage" hidden data-panel="tune"><nav class="mobileGarageNav" aria-label="Панели гаража"><button type="button" data-garage-panel="tune">🔧 Тюнинг</button><button type="button" data-garage-panel="stats">📊 Параметры / заезд</button><button type="button" data-garage-panel="view">🚗 Осмотр</button><button type="button" id="mobileAIButton">✦ ИИ</button></nav><aside class="panel left"><div class="eyebrow">Мастерская</div><h2>Конфигуратор</h2><div class="tabs" id="tabs"></div><h3 id="pageName"></h3><div id="fields"></div></aside><aside class="panel right"><div class="eyebrow">Телеметрия</div><h2>Характеристики</h2><div id="stats"></div><p id="warning" class="warning" hidden></p><label for="mapSelect" style="display:block;margin:10px 0 4px;color:#cbd4df">Карта</label><select id="mapSelect" style="width:100%;padding:8px;margin-bottom:8px;background:#1e242b;color:#eff3f7;border:1px solid #ffffff35;border-radius:6px"><option value="original">Полигон 10 × 10 км</option><option value="grid">GRID · Испытательная сетка</option><option value="realcity">Владивосток · реальные улицы (OSM, онлайн)</option><option value="city">Владивосток · игровой макет (офлайн)</option></select><p id="mapDescription" style="font-size:11px;color:#aab4c1;margin:4px 0 9px">Скоростная трасса и свободное поле.</p><button class="primary" id="launch">Выехать на тест-драйв →</button></aside><div id="inspectTools"><button id="openHood">Капот</button><button id="openDoors">Двери</button><button id="openTrunk">Багажник</button><button id="showcase">Выставка</button></div><div class="hint mono">Тяни мышью для обзора · наведи на деталь, чтобы открыть</div></section><button id="partAction" hidden></button>
-<section id="drive" hidden><div id="raceHUD" hidden style="position:absolute;z-index:4;top:76px;left:50%;transform:translateX(-50%);width:min(310px,55vw);padding:10px 14px;background:#182029e8;border:1px solid #d4ff4577;border-radius:8px;color:white;text-align:center;pointer-events:none"><strong id="raceState"></strong><div id="raceProgress" style="font-size:13px;margin:4px 0"></div><progress id="raceBar" value="0" max="1" style="width:100%;accent-color:#d4ff45"></progress><div id="raceHint" style="font-size:12px;color:#e9d9a5"></div><canvas id="raceMap" width="220" height="118" style="width:min(220px,100%);height:auto;margin-top:5px"></canvas></div><button class="back" id="back">← Вернуться в гараж</button><div class="pilot"><button id="seat">F · Выйти</button><button id="latch">E · Двери</button><button id="cameraMode" title="Сменить камеру (V)">V · Сзади</button><button id="resetMap" title="Возврат к точке старта (H)">H · Старт</button><a id="osmCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden style="font-size:11px;background:#141a22dd;padding:5px;color:#e5edf1;border-radius:4px">© OpenStreetMap contributors · Mapzen Terrain</a><span id="pilotHint" role="status"></span></div><button id="upright" style="position:absolute;top:124px;left:18px" hidden>R · На колёса</button><button id="repair" hidden>Починить машину</button><div class="panel hud"><span class="eyebrow">Скорость</span><b class="gear" id="gear">N</b><div><b class="speed" id="speed">0</b> км/ч</div><div class="rpmTrack"><i id="rpmBar"></i></div><div class="hudLine"><span id="revs">900 RPM</span><b id="temp">80 °C</b></div><div id="mechanicalHUD" style="color:#ffbd65;font-size:11px;line-height:1.25;margin-top:4px"></div><div class="hudLine"><span id="integrity"></span><b id="boostHUD"></b></div><button id="worldClock" title="Автоматический цикл · T — перейти к следующему времени суток">16:30 · Авто</button></div><div class="drivehelp mono">W A S D / Стрелки · Пробел — ручник · Shift — нитро · R — на колёса · V — камера · T — перемотка времени · ПКМ — обзор</div><div class="mobileDriveActions"><button type="button" id="mobileMenu" aria-expanded="false" aria-controls="mobileDriveMenu">☰ Действия</button><div class="mobileDriveMenu" id="mobileDriveMenu" hidden><button type="button" id="mobileCamera">📷 Камера</button><button type="button" id="mobileDoor">🚪 Дверь</button><button type="button" id="mobileSeat">🚶 Выйти</button><button type="button" id="mobileReset">↻ Колёса</button><button type="button" id="mobileStart">⌖ К старту</button><button type="button" id="mobileFull">⛶ Весь экран</button></div></div><div class="touch"><div><button data-key="KeyA">◀</button> <button data-key="KeyD">▶</button></div><div><button data-key="ShiftLeft">N₂O</button> <button data-key="Space">Ручник</button> <button data-key="KeyS">−</button> <button data-key="KeyW">+</button></div></div></section>
+<section id="drive" hidden><div id="raceHUD" hidden style="position:absolute;z-index:4;top:76px;left:50%;transform:translateX(-50%);width:min(310px,55vw);padding:10px 14px;background:#182029e8;border:1px solid #d4ff4577;border-radius:8px;color:white;text-align:center;pointer-events:none"><strong id="raceState"></strong><div id="raceProgress" style="font-size:13px;margin:4px 0"></div><progress id="raceBar" value="0" max="1" style="width:100%;accent-color:#d4ff45"></progress><div id="raceHint" style="font-size:12px;color:#e9d9a5"></div><canvas id="raceMap" width="220" height="118" style="width:min(220px,100%);height:auto;margin-top:5px"></canvas></div><button class="back" id="back">← Вернуться в гараж</button><div class="pilot"><button id="seat">F · Выйти</button><button id="latch">E · Двери</button><button id="cameraMode" title="Сменить камеру (V)">V · Сзади</button><button id="resetMap" title="Возврат к точке старта (H)">H · Старт</button><a id="osmCredit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" hidden style="font-size:11px;background:#141a22dd;padding:5px;color:#e5edf1;border-radius:4px">© OpenStreetMap contributors · Mapzen Terrain</a><span id="pilotHint" role="status"></span></div><button id="upright" style="position:absolute;top:124px;left:18px" hidden>R · На колёса</button><button id="repair" hidden>Починить машину</button><div class="panel hud"><span class="eyebrow">Скорость</span><b class="gear" id="gear">N</b><div><b class="speed" id="speed">0</b> км/ч</div><div class="rpmTrack"><i id="rpmBar"></i></div><div class="hudLine"><span id="revs">900 RPM</span><b id="temp">80 °C</b></div><div id="mechanicalHUD" style="color:#ffbd65;font-size:11px;line-height:1.25;margin-top:4px"></div><div class="hudLine"><span id="integrity"></span><b id="boostHUD"></b></div><button id="worldClock" title="Автоматический цикл · T — перейти к следующему времени суток">16:30 · Авто</button></div><div class="drivehelp mono">W A S D / Стрелки · Пробел — ручник · Shift — нитро · R — на колёса · V — камера · T — перемотка времени · ПКМ — обзор</div><div class="mobileDriveActions"><button type="button" id="mobileMenu" aria-expanded="false" aria-controls="mobileDriveMenu">☰ Действия</button><div class="mobileDriveMenu" id="mobileDriveMenu" hidden><button type="button" id="mobileCamera">📷 Камера</button><button type="button" id="mobileDoor">🚪 Дверь</button><button type="button" id="mobileSeat">🚶 Выйти</button><button type="button" id="mobileReset">↻ Колёса</button><button type="button" id="mobileStart">⌖ К старту</button><button type="button" id="mobileFull">⛶ Весь экран</button></div></div><div class="touch"><div class="steerControls"><button data-key="KeyA">◀</button> <button data-key="KeyD">▶</button> <button data-key="Space">Ручник</button></div><div class="pedalControls"><button data-key="ShiftLeft">N₂O</button> <button data-key="KeyS">−</button> <button data-key="KeyW">+</button></div></div></section>
 <dialog id="aiDialog" aria-labelledby="aiTitle"><div class="eyebrow">APEX / AI DESIGN · ЭКСПЕРИМЕНТ</div><h2 id="aiTitle">Создай автомобиль с ИИ</h2><p>Опиши кузов своей мечты. Qwen3 подберёт форму и параметры, а игра построит собственный прототип.</p><label for="aiPrompt">Что создать?</label><textarea id="aiPrompt" maxlength="700" placeholder="Например: создай чёрный Toyota Tundra, высокий пикап, широкие колёса, агрессивные LED-фары"></textarea><label for="aiModel">Нейросеть</label><select id="aiModel" style="width:100%;margin:8px 0;padding:10px"><option value="mobile">Qwen2.5 0.5B · телефон · около 1 ГБ памяти</option><option value="8">Qwen3 8B · браузер · быстрая</option><option value="14">Qwen3 14B · Ollama · повышенное качество</option></select><small id="aiModelInfo">8B: WebGPU, около 5,6 ГБ. Запросы обрабатываются локально. Прототип основан на геометрии игры.</small><small id="aiOllamaHelp" hidden>14B: сначала установи <a href="https://ollama.com/download/windows" target="_blank" rel="noopener noreferrer">Ollama для Windows</a>, затем нажми «Загрузить Qwen3 14B». Модель сохранится на диске (9,3 ГБ). Не закрывай Ollama.</small><div class="aiActions"><button type="button" id="aiLoad">Загрузить Qwen3 8B</button><button class="primary" type="button" id="aiGenerate" disabled>Создать кузов</button><button type="button" id="aiStop" hidden>Остановить</button></div><progress id="aiProgress" max="1" value="0" hidden></progress><div id="aiStatus" role="status" aria-live="polite">Модель не загружена.</div><pre id="aiStream" hidden style="max-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#c0bbd1"></pre><div id="aiPreview" hidden></div><div class="aiActions"><button type="button" id="aiApply" disabled>Установить в гараже</button><button type="button" id="aiUnload" disabled>Освободить VRAM</button><button type="button" id="aiClose">Закрыть</button></div></dialog><dialog id="codesDialog" aria-labelledby="codesTitle"><div class="eyebrow">APEX / GARAGE · Архив прототипов</div><h2 id="codesTitle">Секретные коды</h2><p>Введи код, чтобы получить машину или особую деталь. Награда останется доступной после перезапуска.</p><form id="codesForm"><label for="codeInput">Код</label><input id="codeInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="APEX-XXXX" maxlength="40" required><button class="primary" type="submit">Активировать</button></form><div id="codeResult" role="status" aria-live="polite"></div><button id="codesClose" type="button">Закрыть</button></dialog><dialog id="raceDifficulty" aria-labelledby="raceTitle"><h2 id="raceTitle">Выбери гонку</h2><div id="courseList"></div><h3>Сложность</h3><p>Обгони трёх соперников и пройди все контрольные точки.</p><div class="modeChoices"><button class="modeChoice primary" data-race="easy"><strong>Easy · Легко</strong><small>Спокойные соперники · до 900 кредитов</small></button><button class="modeChoice" data-race="normal"><strong>Normal · Нормально</strong><small>Быстрые соперники · до 1500 кредитов</small></button><button class="modeChoice" data-race="hard"><strong>Hard · Сложно</strong><small>Спортивный темп · до 2500 кредитов</small></button></div><button id="raceCancel">← Назад</button></dialog><dialog id="modeDialog" aria-labelledby="modeTitle"><div class="eyebrow">APEX / GARAGE · BETA 14</div><h2 id="modeTitle">Выбери режим игры</h2><div class="modeChoices"><button type="button" class="modeChoice primary" id="chooseCampaign"><strong>Кампания</strong><small>Старт: 1 000 кредитов. Участвуй в гонках, покупай детали, зарабатывай XP и открывай три карты.</small></button><button type="button" class="modeChoice" id="chooseSandbox"><strong>Песочница</strong><small>Все шесть карт сразу. Бесплатный тюнинг и испытания машин.</small></button></div><button type="button" id="modeCancel">← Назад</button></dialog><div class="shade" id="shade" inert><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Как хочешь играть?</h2><p id="message">Выбери запуск в браузере или платформу приложения.</p><div class="modalChoice" id="choice"><button class="primary" id="modalPlay">Играть в браузере</button><button id="modalApp">Скачать приложение</button></div><div id="platforms" hidden><button data-system="win">Windows</button><button data-system="linux">Linux</button><button data-system="mac">macOS</button><button data-system="android">Android · черновик</button><button data-system="ios">iPhone · черновик</button></div><div id="downloadNotice" hidden><p>Готовые приложения для этих систем пока не собраны. Архив ниже содержит автономную браузерную игру и инструкцию.</p><button id="sourceZip">Скачать браузерную версию ZIP</button></div><button id="no">Закрыть</button></div></div><div id="error" role="alert" hidden></div>
 <script>
 /* Three.js Contributors. MIT License. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
@@ -748,8 +756,12 @@ function prepareLighting(generator){
  skyDome=new T.Mesh(new T.SphereGeometry(9000,48,24),new T.MeshBasicMaterial({map:skyMap,side:T.BackSide,depthWrite:false,fog:false,toneMapped:false}));skyDome.renderOrder=-10;scene.add(skyDome);skyDome.visible=false;skyMap.dispose();skyDome.material.dispose();skyDome.material=createAtmosphere();texture.dispose();
  const pad=document.createElement('canvas');pad.width=pad.height=256;const brush=pad.getContext('2d');
  function shade(x,y,w,h,opacity){brush.save();brush.translate(x,y);brush.scale(w,h);let g=brush.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(0,0,0,'+opacity+')');g.addColorStop(.55,'rgba(0,0,0,'+(opacity*.73)+')');g.addColorStop(1,'transparent');brush.fillStyle=g;brush.fillRect(-1,-1,2,2);brush.restore()}
- shade(128,128,118,122,.68);for(let i of [42,214])for(let j of [64,192])shade(i,j,27,24,.82);
- const mask=new T.CanvasTexture(pad);contactPatch=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:mask,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));contactPatch.rotation.x=-Math.PI/2;scene.add(contactPatch)
+ const mask=new T.CanvasTexture(pad);contactPatch=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:mask,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));contactPatch.rotation.x=-Math.PI/2;scene.add(contactPatch);
+ contactPatch.userData.redraw=()=>{
+  brush.clearRect(0,0,256,256);shade(128,128,118,122,.68);
+  for(const w of wheels)if(w.pivot.parent===car)shade(w.pivot.position.x<0?42:214,w.pivot.position.z<0?64:192,27,24,.82);
+  mask.needsUpdate=true;
+ };
 }
 function roundedPanel(parent,mat,x,y,z,w,h,d,r=.035){
  r=Math.min(r,w*.46,h*.46,d*.46);const g=new T.BoxGeometry(w,h,d,5,5,5),p=g.attributes.position,n=g.attributes.normal;
@@ -1106,7 +1118,7 @@ function rigidCrashAncestor(o){for(let p=o;p&&p!==car;p=p.parent)if(p.userData.r
  function registerCrashLamp(o,limit){
   o.userData.rigidCrashPart=true;
   const part=breakables.find(p=>p.o===o);
-  Object.assign(part,{lamp:true,detachable:false,limit,mountDamage:0});
+  Object.assign(part,{lamp:true,detachable:true,limit,mountDamage:0});
  }
 function buildEngineBay(parent,L,W,R,base,start,surface,paint,black,silver,carbon,radiator,b,rear=false){
  const bay=group(parent),depth=L-start,z=(start+L)*.5,axle=L*.65,fit=wheelFit(W,R,cfg.wheelWidth,!rear,b);
@@ -1363,7 +1375,7 @@ function drawBodyLights(parent, surface, mat, reversed, body, rear, option) {
 }
 function buildCar(keepInspection=false){
  const prior=keepInspection?new Map(inspectParts.map(p=>[p.id,{target:p.target,phase:p.phase}])):null;
-   dentJobs.length=0;crushAnimations.clear();impactSlowLeft=0;scrapeLevel=scrapeTarget=0;scratchPanels=[];if(car)disposeTree(car);car=group(scene);car.userData.mechanics={coolant:1,charge:1,wear:0,off:false,reason:"",health:{},power:1};car.rotation.order='YXZ';wheels=[];hinges=[];flames=[];breakables=[];inspectParts=[];hoverPart=null;
+   dentJobs.length=0;crushAnimations.clear();pendingBodyCracks.length=0;impactSlowLeft=0;scrapeLevel=scrapeTarget=0;scratchPanels=[];if(car)disposeTree(car);car=group(scene);car.userData.mechanics={coolant:1,charge:1,wear:0,off:false,reason:"",health:{},power:1};car.rotation.order='YXZ';wheels=[];hinges=[];flames=[];breakables=[];inspectParts=[];hoverPart=null;
  makeSurfaceMaps();const b=cfg.body===9?6:cfg.body>=10?3:cfg.body,paint=carPaint(),dark=material(0x181c21,.35,.4),black=material(0x0e1115,.14,.78),silver=material(0xbcc6cd,.77,.23);
  dark.bumpMap=detailMaps.leather;dark.bumpScale=.009;black.bumpMap=detailMaps.plastic;black.bumpScale=.006;silver.roughnessMap=detailMaps.metal;silver.roughness=.38;silver.bumpMap=detailMaps.metal;silver.bumpScale=.003;
  const glass=new T.MeshPhysicalMaterial({color:0x344c5b,metalness:.08,roughness:.13,clearcoat:.9,clearcoatRoughness:.10,envMapIntensity:1.15,map:glassMaps.clear,transparent:true,opacity:.81,side:T.DoubleSide});glass.userData.windshield=true;
@@ -1841,10 +1853,18 @@ function buildCar(keepInspection=false){
  if(prior)for(const p of inspectParts){const state=prior.get(p.id);if(state){p.target=state.target;p.phase=state.phase}}
  // Group each assembly around its own local bounds, excluding nested breakaway parts.
  car.updateMatrixWorld(true);
+ const intoCar=car.matrixWorld.clone().invert();car.userData.crashTrim=[];
+ body.traverse(o=>{
+  if(!o.isMesh||!o.geometry?.attributes.position)return;
+  const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
+  const b=g.boundingBox.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(intoCar,o.matrixWorld));
+  const size=b.getSize(new T.Vector3()),dims=[size.x,size.y,size.z].sort((a,b)=>a-b);
+  if(dims[0]<.16&&dims[1]<.26&&dims[2]>.55)car.userData.crashTrim.push({o,center:b.getCenter(new T.Vector3())});
+ });
  const registered=new Set(breakables.map(p=>p.o));
  for(const o of body.children)if(o.isMesh&&!registered.has(o)&&!flames.includes(o)){breakables.push({o,limit:Infinity});registered.add(o)}
  for(const p of breakables){p.bounds=new T.Box3();const inverse=p.o.matrixWorld.clone().invert();function scan(n){if(n!==p.o&&registered.has(n))return;if(n.geometry){n.geometry.computeBoundingBox();p.bounds.union(n.geometry.boundingBox.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inverse,n.matrixWorld)))}for(const child of n.children)scan(child)}scan(p.o);p.limit??=p.side?33:20}
- createWind();animateDoors(1);
+ contactPatch?.userData.redraw?.();createWind();animateDoors(1);
 }
 
 const POLYGON_HALF=5000;
@@ -1958,6 +1978,14 @@ function mountainFollowingRoad(){
    if(road!==null)return road;
  }
 
+ // Sample the same continuous deck under both axles while the chassis is on
+ // that deck. The front axle can be almost a metre uphill from the centre;
+ // rejecting it as a different floor makes the rear suspension oscillate.
+ if(groundedDrive&&car){
+  const underBody=continuousDeckAt(car.position.x,car.position.z),underWheel=continuousDeckAt(x,z);
+  if(underBody!==null&&underWheel!==null&&Math.abs(car.position.y-underBody)<.60)return underWheel;
+ }
+
  if(activeMap==='grid')for(const p of mapSurfaces){
   if(!p.continuous||x<p.x0||x>p.x1||z<p.z0||z>p.z1)continue;
   const deck=p.height(x,z);
@@ -1981,6 +2009,14 @@ function retainedRoadSupport(x,z,oldY,step){
  if(old===null||Math.abs(old-oldY)>.48)return null;
  const next=drivenSurfaceAt(x,z);
  return next!==null&&next<=oldY+Math.max(.85,step*.8)?next:null;
+}
+function continuousDeckAt(x,z){
+ const surfaces=activeMap==='realcity'?(mapSurfaceCells.get(Math.floor(x/32)+','+Math.floor(z/32))||[]):mapSurfaces;
+ let result=null;
+ for(const p of surfaces)if(p.continuous&&x>=p.x0&&x<=p.x1&&z>=p.z0&&z<=p.z1){
+  const y=p.height(x,z);if(Number.isFinite(y))result=result===null?y:Math.max(result,y);
+ }
+ return result;
 }
 function terrainGround(x,z){
  return activeMap==='country'?countryHeight(x,z):activeMap==='mountain'?mountainTerrainSurface(x,z):isCoastalMap()&&!cityLand(x,z)?seaFloor:activeMap==='realcity'&&osmTerrain?osmTerrain.height(x,z):0;
@@ -2098,7 +2134,7 @@ function makeGridMap(){
 }
 function makeCityMap(){
  const ground=material(0x72816b,.04,.96),asphalt=material(0x444c53,.08,.88),pavement=material(0xb5b6b0,.02,.93),concrete=material(0xa8adb1,.18,.69),steel=material(0x566879,.65,.36),white=material(0xe6e5db),green=material(0x395c44),sand=material(0x98947a),dark=material(0x323d45,.18,.8);
- const geo=new T.BoxGeometry(1,1,1),roads=[],walks=[],marks=[],trees=[],trunks=[],houses=[[],[],[],[]],roofs=[],lights=[],rails=[];
+ const geo=new T.BoxGeometry(1,1,1),roads=[],walks=[],marks=[],trees=[],trunks=[],houses=[[],[],[],[]],roofs=[],lights=[],rails=[],bridgeRailSolids=[];
  ground.side=T.DoubleSide;const coast=material(0x787970,.03,.95);coast.side=T.DoubleSide;
  for(let band=0;band<3;band++){
   panelGrid(track,ground,24,160,(u,v)=>{const x=-4000+8000*v,[a,b]=coastBands(x)[band];return [x,0,a+(b-a)*u]});
@@ -2141,7 +2177,11 @@ function makeCityMap(){
  function cableBridge(x,a,b,h,name,top){
   const begin=a-95,end=b+95,height=z=>z<a?h*(z-begin)/(a-begin):z>b?h*(end-z)/(end-b):h;
   deck(track,asphalt,x,22,begin,end,height,Math.ceil((end-begin)/4));
-  for(let z=begin+3;z<end;z+=6){const y=height(z);marks.push([x,y+.025,z,.18,.02,3]);for(const side of [-1,1]){rails.push([x+side*10.8,y+.42,z,.23,.8,5.9]);mapSolid(x+side*10.8,z,.26,6,.8,y)}}
+  for(let z=begin+3;z<end;z+=6){const y=height(z);marks.push([x,y+.025,z,.18,.02,3]);for(const side of [-1,1]){
+   rails.push([x+side*10.8,y+.42,z,.23,.8,5.9]);
+   const solid=mapSolid(x+side*10.8,z,.26,6,.8,y);
+   solid.breakableRail=true;solid.railIndex=rails.length-1;bridgeRailSolids.push(solid);
+  }}
   for(const z of [a+(b-a)*.15,b-(b-a)*.15]){
    for(const side of [-1,1]){
     const px=x+side*14;mapBox(track,concrete,px,(top+seaFloor)/2,z,3.2,top-seaFloor,4.8,true);
@@ -2150,7 +2190,10 @@ function makeCityMap(){
    }
    mapBox(track,concrete,x,top-3,z,16,2.2,3,true);
   }
-  for(let z=begin+35;z<end;z+=90)if(height(z)>2)mapBox(track,concrete,x,(height(z)+seaFloor)/2-1,z,4,height(z)-seaFloor-2,4,true);
+  for(let z=begin+35;z<end;z+=90)if(height(z)>2){
+   mapBox(track,concrete,x,(height(z)+seaFloor)/2-1,z,4,height(z)-seaFloor-2,4,true);
+   mapSolids[mapSolids.length-1].underDeck={x0:x-11,x1:x+11,z0:begin,z1:end,height:(_,zz)=>height(zz)};
+  }
   // No floating bridge name signs.
  }
  cableBridge(0,320,740,17,'ЗОЛОТОЙ МОСТ',74);cableBridge(0,1340,2080,24,'РУССКИЙ МОСТ',102);
@@ -2169,12 +2212,18 @@ function makeCityMap(){
  // City overlook: a continuous rising road with a viewing platform, accessible from the grid.
  const scenic=z=>z< -820?24:z> -420?0:24*(-420-z)/400;
  deck(track,asphalt,-640,15,-980,-420,scenic,90);
- for(let z=-973;z<-420;z+=9){marks.push([-640,scenic(z)+.032,z,.17,.012,4]);for(const side of [-1,1]){rails.push([-640+side*7.4,scenic(z)+.42,z,.23,.8,6]);mapSolid(-640+side*7.4,z,.26,6,.8,scenic(z))}}
+ for(let z=-973;z<-420;z+=9){marks.push([-640,scenic(z)+.032,z,.17,.012,4]);for(const side of [-1,1]){
+  rails.push([-640+side*7.4,scenic(z)+.42,z,.23,.8,6]);
+  const solid=mapSolid(-640+side*7.4,z,.26,6,.8,scenic(z));
+  solid.breakableRail=true;solid.railIndex=rails.length-1;bridgeRailSolids.push(solid);
+ }}
  mapBox(track,concrete,-640,11.9,-920,16,23.8,120,true);
  mapText(track,'СМОТРОВАЯ ПЛОЩАДКА',-640,27,-957,15,2.4,Math.PI);
  for(let i=0;i<130;i++){const x=(rand(i+400)-.5)*1700,z=2200+rand(i+300)*1300;if(Math.abs(x)<40)continue;trees.push([x,4,z,3.6,4.5,3.6]);trunks.push([x,1.8,z,.4,3.6,.4])}
  for(let i=0;i<7;i++){const x=-280+i*84,z=500+(i%2)*75;const hull=roundedPanel(track,dark,x,seaLevel+.1,z,12,4,45,1.2);roundedPanel(track,white,x,seaLevel+3,z-9,8,4,15,.7);roundedPanel(track,steel,x,seaLevel+6,z-10,5,3,7,.4)}
- mapBatch(track,geo,asphalt,roads);mapBatch(track,geo,pavement,walks);mapBatch(track,geo,white,marks);mapBatch(track,geo,concrete,roofs);mapBatch(track,geo,steel,lights,true);mapBatch(track,geo,steel,rails,true);
+ mapBatch(track,geo,asphalt,roads);mapBatch(track,geo,pavement,walks);mapBatch(track,geo,white,marks);mapBatch(track,geo,concrete,roofs);mapBatch(track,geo,steel,lights,true);
+ const railBatch=mapBatch(track,geo,steel,rails);
+ for(const p of bridgeRailSolids){p.railBatch=railBatch;p.railMaterial=steel;p.railInfo=rails[p.railIndex]}
  for(let i=0;i<4;i++)mapBatch(track,geo,materials[i],houses[i]);
  mapBatch(track,new T.SphereGeometry(1,10,7),green,trees);mapBatch(track,geo,material(0x665344),trunks,true);
  mapText(track,'ВЛАДИВОСТОК · ЦЕНТР',0,4,-32,23,3.5,Math.PI);
@@ -2296,16 +2345,18 @@ function makeOSMCity(payload){
    osmQuad(roadPos,point(a,-width/2),point(b,-width/2),point(b,width/2),point(a,width/2));
    if(p.major&&i%2===0)osmQuad(linePos,point(a,-.08,.085),point(b,-.08,.085),point(b,.08,.085),point(a,.08,.085));
    if(bridge){
-    mapSurface(Math.min(a[0],b[0])-width/2,Math.max(a[0],b[0])+width/2,Math.min(a[1],b[1])-width/2,Math.max(a[1],b[1])+width/2,(x,z)=>osmSegmentDistance(x,z,a,b).d<width/2+.15?yAt(x,z)+.065:-Infinity);
+    mapSurface(Math.min(a[0],b[0])-width/2,Math.max(a[0],b[0])+width/2,Math.min(a[1],b[1])-width/2,Math.max(a[1],b[1])+width/2,(x,z)=>osmSegmentDistance(x,z,a,b).d<width/2+.15?yAt(x,z)+.065:-Infinity).continuous=true;
     for(const side of [-1,1]){
-     const qa=point(a,side*(width/2-.15),.13),qb=point(b,side*(width/2-.15),.13);osmQuad(bridgeRails,qa,qb,[qb[0],qb[1]+.65,qb[2]],[qa[0],qa[1]+.65,qa[2]]);
-     const poly=[[qa[0]-.12*nx,qa[2]-.12*nz],[qb[0]-.12*nx,qb[2]-.12*nz],[qb[0]+.12*nx,qb[2]+.12*nz],[qa[0]+.12*nx,qa[2]+.12*nz]],xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]);mapSolids.push({x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),bottom:Math.min(qa[1],qb[1])-.15,top:Math.max(qa[1],qb[1])+.65,poly})
+     const qa=point(a,side*(width/2-.15),.13),qb=point(b,side*(width/2-.15),.13);// Each section has its own visibility for physical breakage.
+      const railPositions=[];osmQuad(railPositions,qa,qb,[qb[0],qb[1]+.65,qb[2]],[qa[0],qa[1]+.65,qa[2]]);
+      const segmentMesh=osmBatchGeometry(track,railPositions,steel);
+     const poly=[[qa[0]-.12*nx,qa[2]-.12*nz],[qb[0]-.12*nx,qb[2]-.12*nz],[qb[0]+.12*nx,qb[2]+.12*nz],[qa[0]+.12*nx,qa[2]+.12*nz]],xs=poly.map(p=>p[0]),zs=poly.map(p=>p[1]);mapSolids.push({x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs),bottom:Math.min(qa[1],qb[1])-.15,top:Math.max(qa[1],qb[1])+.65,poly,breakableRail:true,railMesh:segmentMesh,railMaterial:steel,railInfo:[(qa[0]+qb[0])/2,(qa[1]+qb[1])/2+.325,(qa[2]+qb[2])/2,.24,.65,Math.hypot(qb[0]-qa[0],qb[2]-qa[2])],railYaw:Math.atan2(qb[0]-qa[0],qb[2]-qa[2])})
     }
    }else if(p.major&&Math.abs(cx)<3700&&Math.abs(cz)<3700)spawnCandidates.push({x:cx,z:cz,heading:Math.atan2(b[0]-a[0],b[1]-a[1])});
   }
  }
  if(!roadPos.length)throw Error('Не удалось построить дороги');
- osmBatchGeometry(track,roadPos,roadMat);osmBatchGeometry(track,linePos,white);osmBatchGeometry(track,bridgeRails,steel);
+ osmBatchGeometry(track,roadPos,roadMat);osmBatchGeometry(track,linePos,white);
  const walls=[[],[],[],[]],uvs=[[],[],[],[]],roofPos=[];
  const facadeColors=['#a6abae','#d2c4b1','#99aeb8','#c0bdb4'];
  const facadeMaterials=facadeColors.map(color=>{
@@ -2526,7 +2577,7 @@ function makeCampaignMap(id){
 function selectMap(id){
  const nextCourse=betaMode==='campaign'?(routeChoices[id]||0):0;
  if(!mapNames[id])id='original';if(id===activeMap&&activeCourse===nextCourse&&track)return;
- clearFX();clearWaterEffects();if(avatar){disposeTree(avatar);avatar=null}
+ restoreBridgeRails();clearFX();clearWaterEffects();if(avatar){disposeTree(avatar);avatar=null}
  if(track){track.visible=false;mapCache.set(routeKey(activeMap,activeCourse),{root:track,posts:crashPosts.slice(),surfaces:mapSurfaces,solids:mapSolids,water:waterUniforms,terrain:osmTerrain,spawn:mapSpawn})}
  activeMap=id;mapSize=id==='original'?POLYGON_HALF:id==='mountain'?12000:4000;activeCourse=nextCourse;crashPosts.length=0;mapSurfaces=[];mapSolids=[];waterUniforms=null;osmTerrain=null;mapSpawn={x:0,z:0,heading:0};
  const cached=mapCache.get(routeKey(id,activeCourse));
@@ -2559,7 +2610,7 @@ function waterStep(dt){
  if(lastWake>.22&&car.position.y>seaLevel-3){splash(car.position.x,car.position.z,1);lastWake=0}
  return true
 }
-function resetMapPosition(){if(mode!=='drive')return;const restartRace=!!race;if(restartRace)raceClear();clearFX();clearWaterEffects();tumble=null;submerged=false;airY=0;groundedDrive=true;yawRate=0;airRollVelocity=0;walking=false;if(avatar)avatar.visible=false;buildCar();car.position.set(mapSpawn.x,mapGround(mapSpawn.x,mapSpawn.z),mapSpawn.z);car.rotation.set(0,mapSpawn.heading,0);speed=vx=vz=steer=roll=0;heading=mapSpawn.heading;rpm=900;gear=1;damage=0;heat=80;nitro=nitroCapacity();cameraCut=true;keys.clear();el('repair').hidden=true;el('upright').hidden=true;el('pilotHint').textContent='';el('seat').textContent='F · Выйти';if(restartRace)raceBegin()}
+function resetMapPosition(){if(mode!=='drive')return;const restartRace=!!race;if(restartRace)raceClear();restoreBridgeRails();clearFX();clearWaterEffects();tumble=null;submerged=false;airY=0;groundedDrive=true;yawRate=0;airRollVelocity=0;walking=false;if(avatar)avatar.visible=false;buildCar();car.position.set(mapSpawn.x,mapGround(mapSpawn.x,mapSpawn.z),mapSpawn.z);car.rotation.set(0,mapSpawn.heading,0);speed=vx=vz=steer=roll=0;heading=mapSpawn.heading;rpm=900;gear=1;damage=0;heat=80;nitro=nitroCapacity();cameraCut=true;keys.clear();el('repair').hidden=true;el('upright').hidden=true;el('pilotHint').textContent='';el('seat').textContent='F · Выйти';if(restartRace)raceBegin()}
 function orientedSolidContact(poly,x,z,W,L,yaw){
  const cs=Math.cos(yaw),sn=Math.sin(yaw),right=[cs,-sn],forward=[sn,cs];
  const axes=[right,forward];
@@ -2589,6 +2640,7 @@ function orientedSolidContact(poly,x,z,W,L,yaw){
 function mapSolidContact(x,z,y,rx,rz,yaw=null){
  let nearest=null;
  for(const p of mapSolidCells.get(Math.floor(x/32)+','+Math.floor(z/32))||[]){
+  if(p.broken)continue;
   // The body's position is from the previous physics step. On an incline that
   // position is lower than the deck at (x,z), despite the car driving on top.
   const deck=p.underDeck;
@@ -2601,15 +2653,34 @@ function mapSolidContact(x,z,y,rx,rz,yaw=null){
    }
   }
   if(y+.28>p.top||y+1.25<p.bottom||x+rx<p.x0||x-rx>p.x1||z+rz<p.z0||z-rz>p.z1)continue;
-  if(yaw!==null){const poly=p.poly||[[p.x0,p.z0],[p.x1,p.z0],[p.x1,p.z1],[p.x0,p.z1]];const hit=orientedSolidContact(poly,x,z,halfW,halfL,yaw);if(hit&&(!nearest||hit[0]<nearest[0]))nearest=hit;continue;}
-  if(p.poly){const hit=polygonSolidContact(p.poly,x,z,rx,rz);if(hit&&(!nearest||hit[0]<nearest[0]))nearest=hit;continue}
+  if(yaw!==null){const poly=p.poly||[[p.x0,p.z0],[p.x1,p.z0],[p.x1,p.z1],[p.x0,p.z1]];const hit=orientedSolidContact(poly,x,z,halfW,halfL,yaw);if(hit&&(!nearest||p.breakableRail&&!nearest.solid?.breakableRail||p.breakableRail===!!nearest.solid?.breakableRail&&hit[0]<nearest[0])){hit.solid=p;nearest=hit}continue;}
+  if(p.poly){const hit=polygonSolidContact(p.poly,x,z,rx,rz);if(hit&&(!nearest||p.breakableRail&&!nearest.solid?.breakableRail||p.breakableRail===!!nearest.solid?.breakableRail&&hit[0]<nearest[0])){hit.solid=p;nearest=hit}continue}
   const opts=[[x+rx-p.x0,-1,0],[p.x1-x+rx,1,0],[z+rz-p.z0,0,-1],[p.z1-z+rz,0,1]].sort((a,b)=>a[0]-b[0]);
   const edgeX=Math.abs(x-p.x0)<Math.abs(x-p.x1)?p.x0:p.x1,edgeZ=Math.abs(z-p.z0)<Math.abs(z-p.z1)?p.z0:p.z1;
   const cornerX=Math.abs(x-edgeX),cornerZ=Math.abs(z-edgeZ);
   // A corner enters the car footprint along both axes; a long flat wall touches only one.
   if(cornerX<rx*.82&&cornerZ<rz*.82)opts[0][3]=new T.Vector3(edgeX,Math.max(p.bottom,Math.min(y+.58,p.top)),edgeZ);
-  if(!nearest||opts[0][0]<nearest[0])nearest=opts[0]
+  if(!nearest||p.breakableRail&&!nearest.solid?.breakableRail||p.breakableRail===!!nearest.solid?.breakableRail&&opts[0][0]<nearest[0]){opts[0].solid=p;nearest=opts[0]}
  }return nearest
+}
+function breakBridgeRail(hitRail,nx,nz){
+ const side=hitRail.railInfo?.[0],affected=[];
+ for(const p of mapSolids)if(p.breakableRail&&!p.broken&&p.railInfo&&Math.abs(p.railInfo[0]-side)<.2&&Math.abs(p.railInfo[2]-hitRail.railInfo[2])<6.2)affected.push(p);
+ if(!affected.length)affected.push(hitRail);
+ for(const p of affected){
+  if(p.broken)continue;p.broken=true;
+  const [px,py,pz,w,h,d]=p.railInfo;
+  p.railOriginal=new T.Matrix4();p.railBatch.getMatrixAt(p.railIndex,p.railOriginal);
+  p.railBatch.setMatrixAt(p.railIndex,new T.Matrix4().makeScale(0,0,0));p.railBatch.instanceMatrix.needsUpdate=true;
+  const loose=mesh(track,new T.BoxGeometry(w,h,d),p.railMaterial.clone(),px,py,pz);loose.rotation.y=p.railYaw||0;
+  debris.push({o:loose,assembly:true,dx:nx*3+vx*.12,dy:1.4,dz:nz*3+vz*.12,axis:new T.Vector3(.6,.35,.7).normalize(),spin:2.5,floor:h*.5});
+ }
+ transient('hit',.38,.12);
+}
+function restoreBridgeRails(){
+ for(const p of mapSolids)if(p.breakableRail&&p.broken){
+  p.broken=false;if(p.railMesh)p.railMesh.visible=true;else{p.railBatch.setMatrixAt(p.railIndex,p.railOriginal);p.railBatch.instanceMatrix.needsUpdate=true;p.railOriginal=null;}
+ }
 }
 function addHabitat(id){
  const mountain=id==='mountain',urban=['sunset','city','realcity'].includes(id);
@@ -2805,14 +2876,14 @@ function updateInspection(time){
 }
 function showMode(next){if(next!=="drive")raceClear();clearWaterEffects();submerged=false;airY=0;groundedDrive=true;yawRate=0;showcaseMode=false;hoverPart=null;inspectPointer=null;el('partAction').hidden=true;el('showcase').textContent='Выставка';for(const p of inspectParts){p.target=p.phase=0;p.pivot.rotation.set(0,0,0)}lastDoorOpen=false;driveCamera=0;cameraCut=true;cinemaTime=0;el("cameraMode").textContent="V · "+cameraNames[0];walking=false;if(avatar)avatar.visible=false;lookDrag=null;lookYaw=0;lookPitch=.32;el("seat").textContent="F · Выйти";el("pilotHint").textContent="";
  if(tumble)upright(true);
- if(sceneReady&&mode==="drive"&&next!=="drive"){clearFX();buildCar()}doorOpen=false;doorPhase=0;damage=0;heat=80;rpm=900;slip=0;spraying=false;wasGas=false;flameTimer=0;nitro=nitroCapacity();el("repair").hidden=true;
+ if(sceneReady&&mode==="drive"&&next!=="drive"){restoreBridgeRails();clearFX();buildCar()}doorOpen=false;doorPhase=0;damage=0;heat=80;rpm=900;slip=0;spraying=false;wasGas=false;flameTimer=0;nitro=nitroCapacity();el("repair").hidden=true;
  mode=next;for(const id of ["home","garage","drive"])el(id).hidden=id!==next;
  betaSave();betaRefresh();el("locationName").textContent={home:"Автостудия",garage:"Гараж",drive:mapNames[activeMap]}[mode];el("osmCredit").hidden=!(mode==="drive"&&activeMap==="realcity");
  if(!sceneReady)return;let road=next==="drive";studio.visible=!road;track.visible=road;skyDome.visible=road;scene.environment=road?dayReflection:studioReflection;scene.environmentIntensity=1;rimLight.intensity=.83;renderer.toneMappingExposure=.91;nightAmount=0;for(const lamp of headlamps){lamp.light.visible=false;lamp.light.intensity=0}Object.assign(sun.shadow.camera,{left:road?-13:-8,right:road?13:8,top:road?13:8,bottom:road?-13:-8,near:.5,far:90});sun.shadow.camera.updateProjectionMatrix();scene.background.set(road?0xdbc3a2:0x171e26);scene.fog=new T.FogExp2(road?0xe5c99d:0x171e26,road?.00155:.045);fill.intensity=road?.57:.76;fill.color.setHex(road?0xffead0:0xffefd8);sun.intensity=road?2.12:1.65;sun.color.setHex(road?0xffc477:0xffd6a0);
  keys.clear();speed=vx=vz=steer=roll=shiftLeft=0;gear=1;heading=road?mapSpawn.heading:0;car.position.set(road?mapSpawn.x:0,road?mapGround(mapSpawn.x,mapSpawn.z):0,road?mapSpawn.z:0);car.rotation.set(0,heading,0);drag=null;
  wheels.forEach(w=>{w.pivot.rotation.y=0;w.rotor.rotation.x=0});sun.position.set(8,6,7);sun.target.position.set(0,0,0);
 }
-el("play").onclick=()=>openGameMode();el("back").onclick=()=>showMode("garage");
+el("play").onclick=()=>openGameMode();el("back").onclick=()=>openMobilePause();
 el("sound").onclick=toggleSound;el("repair").onclick=repair;
 async function startDrive(){
  if(mapLoading||!sceneReady)return;let id=el("mapSelect").value;if(betaMode==="campaign"&&(!betaUnlock[id]||betaLevel()<betaUnlock[id]))return;if(id==="city"&&betaVariant.value==="realcity")id="realcity";
@@ -2986,7 +3057,7 @@ window.addEventListener("keydown",e=>{if(mode==="drive"&&driveKeys.includes(e.co
 window.addEventListener("keyup",e=>keys.delete(e.code));window.addEventListener("blur",()=>keys.clear());document.addEventListener("visibilitychange",()=>{if(document.hidden)keys.clear()});
 document.querySelectorAll("[data-key]").forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>keys.delete(b.dataset.key)});
 let inspectParts=[],hoverPart=null,showcaseMode=false,lastDoorOpen=false,inspectPointer=null,inspectTick=0;
-let hinges=[],breakables=[],flames=[],debris=[],puffs=[],wind,scratchPanels=[],damage=0,rpm=900,heat=80,slip=0,nitro=0,spraying=false,flameTimer=0,puffTimer=0,wasGas=false;
+let hinges=[],breakables=[],flames=[],debris=[],freeWheels=[],puffs=[],wind,scratchPanels=[],damage=0,rpm=900,heat=80,slip=0,nitro=0,spraying=false,flameTimer=0,puffTimer=0,wasGas=false;
 let engineAudio=null,soundEnabled=true;
 function applySound(){
  try{
@@ -3050,6 +3121,7 @@ function clearFX(){
  if(paintRibbon){disposeTree(paintRibbon.marks);paintRibbon=null}
  for(const p of puffs)disposeTree(p.o);puffs=[];
  for(const p of debris)disposeTree(p.o);debris=[];
+ for(const w of freeWheels)disposeTree(w.o);freeWheels=[];
 }
 function createWind(){
  if(wind?.parent)disposeTree(wind);
@@ -3064,7 +3136,7 @@ function repair(){
 let tumble=null,scrapeLevel=0,scrapeTarget=0;
 const lostWheels=()=>wheels.reduce((n,w)=>n+Number(w.pivot.parent!==car),0);
 const onAsphalt=()=>!!circuitSurface(activeMap,car.position.x,car.position.z)||(["country","mountain"].includes(activeMap)?Math.abs(car.position.x-campaignCenter(activeMap,car.position.z))<campaignRoadWidth(activeMap)/2:activeMap!=="original"||Math.abs(car.position.x)<(car.position.z>=-264&&car.position.z<=536?9:7.5));
-  const dentJobs=[],crushAnimations=new Map();
+  const dentJobs=[],crushAnimations=new Map(),pendingBodyCracks=[];
   let lastImpactAt=-100,airRollVelocity=0,impactSlowLeft=0,crushClock=0;
  function impactSlowDuration(kmh){
   const curve=[[35,0],[75,.15],[100,.18],[200,.22],[300,.25],[1000,0]];
@@ -3274,13 +3346,15 @@ function contactImpulse(t,r,n,restitution,friction){
    t.w.y=clamp(t.w.y*.42+offset*Math.min(normalSpeed,30)*.25/t.I.y,-3.2,3.2);
   }else if(hit>0&&wreck&&n.lengthSq()>.1){
   const incoming=t.v.clone(),c=car.userData.crush;t.v.copy(wreckRebound(hit,incoming,n,c));t.w.set(n.z*(2+3*c),yawRate*.3,-n.x*(2+3*c));
-  t.p.addScaledVector(n,.9);t.p.y+=.32;t.I.set(Math.max(.12,t.I.x*.32),Math.max(.15,t.I.y*.34),Math.max(.2,t.I.z*.8));
+  if(hit*3.6>175){t.p.addScaledVector(n,.9);t.p.y+=.32}
+  else t.p.addScaledVector(n,.025);
+  t.I.set(Math.max(.12,t.I.x*.32),Math.max(.15,t.I.y*.34),Math.max(.2,t.I.z*.8));
  }else if(hit>0){
   // In a broad wall strike the resultant load acts nearer the centre of mass.
   // Off-centre post strikes still produce torque around the actual contact.
   if(!strike)c.y=Math.max(base+.10,com.y-Math.min(.20,.06+hit*.00055));
   const r=c.clone().sub(com).applyQuaternion(q);
-  const bounce=.065+.21*Math.exp(-hit/30);
+  const bounce=hit*3.6>175?.065+.21*Math.exp(-hit/30):0;
   // At a low contact the bumper/underbody can ride over a crushed obstacle.
   // Use an oblique contact normal rather than injecting a separate jump velocity.
   const rise=clamp((com.y-c.y)/Math.max(.3,com.y),0,.55)*(.04+.13*(1-Math.exp(-hit/65)));
@@ -3325,11 +3399,13 @@ function contactImpulse(t,r,n,restitution,friction){
    t.absorbedWallContact={normal,position:car.position.dot(normal)};
   }
   t.v.addScaledVector(normal,phase.rebound);
+  if(phase.rebound>0){t.v.y+=Math.min(18,phase.rebound*.16);t.p.y+=Math.min(1,phase.rebound*.012)}
   crashPose(t);
  }
 function followupWallContacts(phase,markOnly=false){
  // Small pieces that reach the barrier after the nose folds get their own dent.
  // Sample bounds rather than every vertex; the deformation generator stays time-sliced.
+ if((car.userData.crush||0)>=.82)return;
  const body=car.userData.crushBody;if(!body)return;
  car.updateMatrixWorld(true);
  const normal=new T.Vector3(phase.nx,0,phase.nz),localNormal=normal.clone().applyQuaternion(car.quaternion.clone().invert());
@@ -3636,7 +3712,13 @@ function damageGlass(velocity,center,localNormal,worldNormal){
  });
 }
 function accordionAmount(kmh,mass){
- return clamp(Math.pow(Math.max(0,kmh-18)/1180,1.12)*1.30*1.15*clamp(Math.sqrt(mass/1500),.90,1.18),0,1)
+ const weight=clamp(Math.sqrt(mass/1500),.90,1.18);
+ // Keep the familiar low-speed response, then retain a wide damage range for
+ // the 1000–3000 km/h cars instead of saturating near ordinary racing speed.
+ const low=Math.pow(Math.max(0,Math.min(kmh,300)-18)/1180,1.12)*1.30*1.15;
+ if(kmh<=300)return clamp(low*weight,0,1);
+ const t=clamp((kmh-300)/2700,0,1);
+ return clamp((low+(1-low)*Math.pow(t,.78))*weight,0,1);
 }
 function foldPoint(v,c,side=1){
  c=clamp(c*1.5,0,1);
@@ -3657,6 +3739,15 @@ function wreckDeformPoint(v,c,side,contact,normal,patch,severity){
   const extension=Math.max(0,c-.24);
   const f=bodyCrushField(v.x,v.y,v.z,contact,normal,halfL,halfW,severity,patch,extension);
   v.set(v.x+f[0],v.y+f[1],v.z+f[2]);
+  // At extreme speed the impact wave folds the whole shell along the struck
+  // axis, not only the first metre of sheet metal around the contact point.
+  const globalFold=clamp((c-.36)/.64,0,1);
+  if(globalFold>0&&severity>.70){
+   const axis=Math.abs(normal.x)>Math.abs(normal.z)?'x':'z',extent=axis==='x'?halfW:halfL;
+   const across=axis==='x'?v.z:v.x,original=v[axis];
+   v[axis]=original*(1-.82*globalFold)+extent*.065*globalFold*Math.sin(original*8+across*2.7+v.y*3.1);
+   v.y=Math.max(.018,v.y+extent*.035*globalFold*Math.sin(original*10+across*3));
+  }
  }else foldPoint(v,c,side);
  return v;
 }
@@ -3666,7 +3757,7 @@ function wreckDeformPoint(v,c,side,contact,normal,patch,severity){
  const inv=car.matrixWorld.clone().invert(),v=new T.Vector3(),rest=new T.Vector3();
   const increment=clamp((c-previous)/Math.max(.15,1-previous),.05,1);
   const parts=[];body.traverse(o=>{
-  if(!o.isMesh||o.isInstancedMesh||!o.geometry?.attributes.position||flames.includes(o)||o.userData.glassGone||rigidCrashAncestor(o))return;
+  if(!o.isMesh||!o.visible||o.isInstancedMesh||!o.geometry?.attributes.position||flames.includes(o)||o.userData.glassGone||rigidCrashAncestor(o))return;
    parts.push(o);
   });
    const hit=car.localToWorld(contact.clone());
@@ -3682,7 +3773,8 @@ function wreckDeformPoint(v,c,side,contact,normal,patch,severity){
    v.fromBufferAttribute(a,i).applyMatrix4(m);
    wreckDeformPoint(v,increment,side,contact,normal,patch,severity);
    rest.fromArray(o.userData.crashRest,i*3).applyMatrix4(m);
-   v.set(rest.x+clamp(v.x-rest.x,-.48,.48),rest.y+clamp(v.y-rest.y,-.46,.46),rest.z+clamp(v.z-rest.z,-Math.min(1.2,halfL*.65),Math.min(1.2,halfL*.65)));
+   const extreme=clamp((c-.36)/.64,0,1);
+   v.set(rest.x+clamp(v.x-rest.x,-(.48+halfW*1.25*extreme),.48+halfW*1.25*extreme),rest.y+clamp(v.y-rest.y,-(.46+.55*extreme),.46+.55*extreme),rest.z+clamp(v.z-rest.z,-(Math.min(1.2,halfL*.65)+halfL*1.2*extreme),Math.min(1.2,halfL*.65)+halfL*1.2*extreme));
    v.applyMatrix4(back);a.setXYZ(i,v.x,v.y,v.z)
   }
    applyCrashGeometry(o,g,animation);
@@ -3699,7 +3791,9 @@ function foldSupports(rest,c,side){
 }
 function wreckRebound(hit,v,n,c){
  // Game approximation: normal rebound and lift share a capped fraction of incoming kinetic energy.
- const e=.055+.13*c,up=.025+.035*c,normalSpeed=Math.max(0,-v.dot(n)),tangent=v.clone().addScaledVector(n,normalSpeed).multiplyScalar(1-.63*c);
+ const normalSpeed=Math.max(0,-v.dot(n)),excess=Math.max(0,normalSpeed*3.6-175);
+ const e=excess?Math.min(.18,.04+.14*excess/2825):0,up=excess?(.018+.040*c):0;
+ const tangent=v.clone().addScaledVector(n,normalSpeed).multiplyScalar(1-.63*c);
  const out=tangent.addScaledVector(n,normalSpeed*e);out.y=Math.max(0,out.y)+hit*up;
  const budget=v.lengthSq()*(.10+.035*(1-c));if(out.lengthSq()>budget)out.multiplyScalar(Math.sqrt(budget/out.lengthSq()));
  return out
@@ -3741,7 +3835,7 @@ function bodyCrushField(x,y,z,c,n,L,W,severity,pointStrike,extreme=0){
  function* deformBodyImpact(root,c,n,severity,pointStrike,candidates,animation){
  const v=new T.Vector3(),rest=new T.Vector3(),shift=new T.Vector3();
  for(const o of candidates){
-  if(root!==car)return;if(!attachedToCar(o)||rigidCrashAncestor(o)||o.userData.glassGone)continue;
+  if(root!==car)return;if(!o.visible||!attachedToCar(o)||rigidCrashAncestor(o)||o.userData.glassGone)continue;
   o.updateWorldMatrix(true,false);
   const m=new T.Matrix4().multiplyMatrices(root.matrixWorld.clone().invert(),o.matrixWorld),inv=m.clone().invert();
    const g=crashTargetGeometry(o),a=g.attributes.position;
@@ -3798,14 +3892,17 @@ function resolveInternalImpact(velocity,center,n,worldNormal,severity,pointStrik
   // A protruding component no longer fits in its virtual mounting envelope.
   const excess=Math.max(0,after.min.x-moved.min.x,moved.max.x-after.max.x,after.min.y-moved.min.y,moved.max.y-after.max.y,after.min.z-moved.min.z,moved.max.z-after.max.z);
   let distortion=0;for(let i=0;i<next.length;i++)distortion=Math.max(distortion,next[i].clone().sub(before[i]).sub(shift).length());
-  part.mountDamage=clamp(part.mountDamage+Math.max(0,reach/part.limit-.28)*.38+distortion/(tolerance*3),0,1.5);
+  const powertrain=part.role==='mount'||part.role==='engine';
+  const loadFactor=powertrain?Math.max(0,Math.min(1,(velocity-10)/20)):1;
+  part.mountDamage=clamp(part.mountDamage+loadFactor*(Math.max(0,reach/part.limit-.28)*.38+distortion/(tolerance*3))*(powertrain?.36:1),0,1.5);
   part.supportNow=next;
   const parent=part.o.parent,a=parent.worldToLocal(car.localToWorld(pos.clone())),b=parent.worldToLocal(car.localToWorld(pos.clone().add(rigidShift)));
   part.o.position.add(b.sub(a));part.o.updateWorldMatrix(true,true);
    if(part.core)dentRadiator(part,center,reach,distortion);
    const mountTolerance=tolerance*(part.core?1.8:1);
-   const mountFailed=part.mountDamage>=(part.core?1.25:1);
-   if(excess>mountTolerance||(fold&&shift.length()>.30)||mountFailed||reach>=part.limit*(1+cfg.brace*.15)){
+   const mountFailed=part.mountDamage>=(powertrain?1.35:part.core?1.25:1);
+   const severePowertrain=!powertrain||velocity>=24&&severity>.45;
+   if(severePowertrain&&(excess>mountTolerance*(powertrain?2.5:1)||(fold&&shift.length()>(powertrain?.65:.30))||mountFailed||reach>=part.limit*(powertrain?1.8:1+cfg.brace*.15))){
    // Kick toward the opening, rather than into the remaining chassis.
    const outward=pos.clone();outward.y=.35;outward.applyQuaternion(car.quaternion).normalize();
    releasePanel(part,outward,Math.max(4,reach));
@@ -3813,7 +3910,7 @@ function resolveInternalImpact(velocity,center,n,worldNormal,severity,pointStrik
  }
  // With half of the engine mounts torn out, the remaining brackets cannot hold the block.
  const mounts=breakables.filter(p=>p.role==='mount');
- if(mounts.length&&mounts.filter(p=>!attachedToCar(p.o)).length>=Math.ceil(mounts.length/2)){
+ if(mounts.length&&velocity>=25&&mounts.filter(p=>!attachedToCar(p.o)).length>=Math.max(2,Math.ceil(mounts.length*.75))){
   for(const p of breakables)if(p.role==='engine'&&attachedToCar(p.o))releasePanel(p,worldNormal,Math.max(6,velocity*.6));
  }
  updateMechanicalHealth();
@@ -3852,45 +3949,71 @@ function mechanicalStep(dt){
  if(damage>.01||leak>.001)el('repair').hidden=false;
 }
 function mechanicalStatus(){const m=car.userData.mechanics;if(m.off)return m.reason+' · СТОП';const warnings=[];if(m.coolant<.98||mechanicalHealth('radiator')<.95)warnings.push('ОЖ '+Math.round(m.coolant*100)+'%');if(heat>115)warnings.push('ПЕРЕГРЕВ');if(m.charge<.99)warnings.push('Питание '+Math.round(m.charge*100)+'%');if(m.power<.9)warnings.push('Тяга '+Math.round(m.power*100)+'%');return warnings.join(' · ');}
+function retireCrashTrim(center,velocity,crush){
+ if(velocity<38)return;
+ const reach=crush>.80?Infinity:1.75;
+ for(const item of car.userData.crashTrim||[]){
+  if(item.o.visible&&item.center.distanceTo(center)<reach){item.o.visible=false;item.o.castShadow=false}
+ }
+}
 function markMetalImpact(center,normal,severity,patch){
- if(severity<.045||Math.random()>.68)return;
+ if(severity>=.075)pendingBodyCracks.push({root:car,center:center.clone(),normal:normal.clone(),severity,patch});
+}
+function paintBodyImpactCracks(center,normal,severity,patch){
+ // Paint fractures on the struck sheet metal. Each mark is in the panel's own
+ // coordinates, so it travels with the car and stays in the place of impact.
+ if(severity<.075)return;
+ car.updateMatrixWorld(true);
  const inv=car.matrixWorld.clone().invert(),near=[];
  car.userData.crushBody.traverse(o=>{
-  if(!o.isMesh||!o.material?.userData.bodyPaint||!o.geometry?.index||!o.geometry.attributes.uv||rigidCrashAncestor(o))return;
-  const m=new T.Matrix4().multiplyMatrices(inv,o.matrixWorld),g=o.geometry,a=g.attributes.position;
-  if(!g.boundingBox)g.computeBoundingBox();const bounds=g.boundingBox.clone().applyMatrix4(m);
-  if(bounds.distanceToPoint(center)>1.05)return;
-  let best=Infinity,at=-1;const v=new T.Vector3();
-  for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(m);const d=v.distanceToSquared(center);if(d<best){best=d;at=i}}
-  if(at>=0)near.push({o,at,d:best});
+  if(!o.isMesh||!o.material?.userData.bodyPaint||!o.geometry?.attributes.position||rigidCrashAncestor(o))return;
+  const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
+  const toCar=new T.Matrix4().multiplyMatrices(inv,o.matrixWorld);
+  if(g.boundingBox.clone().applyMatrix4(toCar).distanceToPoint(center)>1.65) return;
+  const a=g.attributes.position,v=new T.Vector3(),count=a.count,stride=Math.max(1,Math.floor(count/180));
+  let best=Infinity,at=-1;
+  for(let i=0;i<count;i+=stride){v.fromBufferAttribute(a,i).applyMatrix4(toCar);const d=v.distanceToSquared(center);if(d<best){best=d;at=i}}
+  if(at>=0&&best<1.6*1.6)near.push({o,at,d:best});
  });
  near.sort((a,b)=>a.d-b.d);
- for(const {o,at,d} of near.slice(0,severity>.50?2:1)){
-  if(d>.8)continue;const uv=o.geometry.attributes.uv;
-  let mat=o.material,marks=mat.userData.metalCracks;
+ const count=severity>.65?7:severity>.35?5:3;
+ for(const {o,at,d} of near.slice(0,count)){
+  const g=o.geometry,point=new T.Vector3().fromBufferAttribute(g.attributes.position,at);
+  const direction=g.attributes.normal?new T.Vector3().fromBufferAttribute(g.attributes.normal,at).normalize():normal.clone().transformDirection(o.matrixWorld.clone().invert());
+  let mat=o.material,marks=mat.userData.bodyCrackMarks,dirs=mat.userData.bodyCrackDirs;
   if(!marks){
-   const old=mat;mat=old.clone();marks=Array.from({length:5},()=>new T.Vector4(-10,-10,0,0));
-   mat.userData.metalCracks=marks;mat.userData.crackCursor=0;
-   const compile=old.onBeforeCompile,key=old.customProgramCacheKey();
-   mat.onBeforeCompile=function(shader,renderer){compile.call(this,shader,renderer);shader.uniforms.apexMetalCracks={value:marks};
-    shader.vertexShader='varying vec2 apexCrackUV;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\napexCrackUV=uv;');
-    shader.fragmentShader='varying vec2 apexCrackUV; uniform vec4 apexMetalCracks[5];\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+[
-     'float tear=0.; for(int k=0;k<5;k++){vec4 q=apexMetalCracks[k]; if(q.z<=0.)continue;',
-     'vec2 d=(apexCrackUV-q.xy)/q.z; float a=q.w; d=mat2(cos(a),-sin(a),sin(a),cos(a))*d;',
-     'float bend=.085*sin(d.x*9.)+.035*sin(d.x*21.); float dist=abs(d.y-bend); float aa=clamp(fwidth(dist)*.65,.003,.045); float main=1.-smoothstep(.025-aa,.025+aa,dist);',
-     'float fd=abs(d.y-bend-.55*(d.x-.13)); float fa=clamp(fwidth(fd)*.65,.003,.045); float fork=1.-smoothstep(.018-fa,.018+fa,fd); fork*=smoothstep(.08,.2,d.x)*(1.-smoothstep(.48,.78,d.x));',
-     'tear=max(tear,max(main,fork)*(1.-smoothstep(.66,1.,abs(d.x))));}',
-     'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.025,.027,.030),tear*.97);'
-    ].join('\n'));};
-   mat.customProgramCacheKey=()=>key+'-metal-tears-v2';o.material=mat;
+   const old=mat,compile=old.onBeforeCompile,key=old.customProgramCacheKey();mat=old.clone();
+   marks=Array.from({length:12},()=>new T.Vector4(0,0,0,0));
+   dirs=Array.from({length:12},()=>new T.Vector4(0,1,0,0));
+   mat.userData.bodyCrackMarks=marks;mat.userData.bodyCrackDirs=dirs;mat.userData.bodyCrackNext=0;
+   mat.onBeforeCompile=function(shader,renderer){compile.call(this,shader,renderer);
+    shader.uniforms.apexBodyCracks={value:marks};shader.uniforms.apexBodyCrackDirs={value:dirs};
+    shader.vertexShader='varying vec3 apexBodyCrackPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\napexBodyCrackPos=position;');
+    shader.fragmentShader='varying vec3 apexBodyCrackPos; uniform vec4 apexBodyCracks[12]; uniform vec4 apexBodyCrackDirs[12];\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+[
+     'float fracture=0.; float rim=0.;',
+     'for(int k=0;k<12;k++){vec4 q=apexBodyCracks[k]; if(q.w<=0.)continue;',
+     'vec4 info=apexBodyCrackDirs[k]; vec3 n=normalize(info.xyz+vec3(.00001));',
+     'vec3 tangent=normalize(cross(abs(n.y)>.92?vec3(1.,0.,0.):vec3(0.,1.,0.),n));vec3 bitangent=cross(n,tangent);',
+     'vec3 delta=apexBodyCrackPos-q.xyz;vec2 p=vec2(dot(delta,tangent),dot(delta,bitangent));',
+     'float r=length(p)/q.w;float angle=atan(p.y,p.x);',
+     'float bend=.28*sin(r*13.+q.x*17.)+.13*sin(r*27.+q.z*23.);',
+     'float spokes=1.-smoothstep(.028,.082,abs(sin(angle*5.+bend+q.y*3.)));',
+     'float branches=1.-smoothstep(.018,.056,abs(sin(angle*8.-r*4.+q.z*9.)));',
+     'branches*=smoothstep(.22,.40,r)*(1.-smoothstep(.63,.91,r));',
+     'float shape=(1.-smoothstep(.76,1.05,r))*max(spokes,branches*.62);',
+     'float surface=1.-smoothstep(.07,.27,abs(dot(delta,n)));',
+     'fracture=max(fracture,shape*surface*info.w);',
+     'rim=max(rim,(1.-smoothstep(.07,.17,abs(sin(angle*5.+bend+q.y*3.))))*shape*surface*info.w);}',
+     'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.018,.021,.024),clamp(fracture*.94,0.,.94));',
+     'diffuseColor.rgb+=vec3(.12,.12,.13)*rim*.30;'
+    ].join('\n'));
+   };
+   mat.customProgramCacheKey=()=>key+'-impact-body-cracks-v1';o.material=mat;
   }
-  marks[mat.userData.crackCursor++%5].set(uv.getX(at),uv.getY(at),.045+.085*severity,Math.random()*6.283);
-  // Rare missing piece: remove a small actual triangle of exterior sheet metal near contact.
-  if(severity>.46&&Math.random()<.065&&(o.userData.tearHoles||0)<2){
-   const g=o.geometry,idx=Array.from(g.index.array),tri=[];
-   for(let i=0;i<idx.length;i+=3)if(idx[i]===at||idx[i+1]===at||idx[i+2]===at){tri.push(i);}
-   if(tri.length){idx.splice(tri[Math.floor(Math.random()*tri.length)],3);const copy=g.clone();copy.setIndex(idx);o.geometry=copy;g.dispose();o.userData.tearHoles=(o.userData.tearHoles||0)+1;}
-  }
+  const slot=mat.userData.bodyCrackNext++%marks.length;
+  const intensity=clamp(.24+severity*.9-d*.07,.23,1);
+  marks[slot].set(point.x,point.y,point.z,.17+.72*severity*(patch?.76:1));
+  dirs[slot].set(direction.x,direction.y,direction.z,intensity);
  }
 }
  function damageCrashLamp(part,pos,center,localNormal,worldNormal,load,severity,pointStrike,fold){
@@ -3924,7 +4047,8 @@ function markMetalImpact(center,normal,severity,patch){
     debris.push({o:chip,dx:worldNormal.x*1.3+(Math.random()-.5)*2,dy:.5+Math.random()*1.5,dz:worldNormal.z*1.3+(Math.random()-.5)*2,spin:Math.random()*7,floor:.025});
    }
   }
-  if(part.mountDamage>=1.32||fold>.52)part.mountDamage=Math.max(part.mountDamage,1.32);
+  if(part.mountDamage>=1.32||fold>.83||fold>.52&&movement.length()>.12)part.mountDamage=Math.max(part.mountDamage,1.32);
+  if(part.mountDamage>=1.32){releasePanel(part,worldNormal,Math.max(load,12));return}
   // The complete housing follows its mounting point and stays rigid.
   const parent=o.parent,origin=parent.worldToLocal(car.localToWorld(pos.clone()));
   const target=parent.worldToLocal(car.localToWorld(pos.clone().add(movement.clampLength(0,.14))));
@@ -3945,6 +4069,7 @@ function markMetalImpact(center,normal,severity,patch){
  // A flat barrier loads the leading face. A post concentrates force around its actual point of contact.
  const face=(n,extent)=>-Math.sign(n)*extent*clamp(Math.abs(n)/.34,0,1);
  const center=strike||new T.Vector3(face(localNormal.x,halfW),.62,face(localNormal.z,halfL));
+ retireCrashTrim(center,velocity,crush);
  car.userData.lastCrush={center:center.clone(),normal:localNormal.clone(),severity,patch:pointStrike};
  markMetalImpact(center,localNormal,severity,pointStrike);
  damageGlass(velocity,center,localNormal,worldNormal);
@@ -4006,9 +4131,10 @@ function markMetalImpact(center,normal,severity,patch){
    // Keep the chassis outside the wall while the skin folds inward.
    const travelLimit=lostWheels()?Math.min(.18,radius*.45):Math.min(.16,halfL*.10);
     phase.travel=clamp(localNormal.dot(new T.Vector3(...shift))*.92,0,travelLimit);
-    // The vehicle stays against the wall through 170 km/h. Above that
-    // speed the outgoing velocity grows smoothly with its approach speed.
-    phase.rebound=Math.min(8,Math.max(0,phase.approachKmh-170)/3.6*.055);
+    // At and below 175 km/h the body stays against the wall. Faster direct
+    // strikes send it farther away, with the full 1000–3000 km/h range usable.
+    const excess=Math.max(0,velocity*3.6-175);
+    phase.rebound=Math.min(120,excess/3.6*(.055+.09*clamp(excess/2825,0,1)));
   }
 }
 function resolveWheelMounts(velocity,center,localNormal,worldNormal,severity,patch){
@@ -4019,7 +4145,9 @@ function resolveWheelMounts(velocity,center,localNormal,worldNormal,severity,pat
   const normalDist=Math.abs(pos.clone().sub(center).dot(localNormal));
   const localLoad=velocity*profile.across*Math.exp(-1.6*(normalDist/Math.max(.45,radius*2.7))**2);
   if(velocity>5)w.mountDamage+=Math.max(0,shift/(radius*.33)-.28)*.65+Math.max(0,localLoad-11)/30;
-  if(severity>.95&&(w.mountDamage>=2.4||localLoad>75||shift>radius*1.1))releaseWheel(w,worldNormal,Math.max(velocity,localLoad));
+  // The wheel is a bolted assembly: a direct strike or accumulated mount damage
+  // breaks its connection without requiring the entire body to be destroyed.
+  if(severity>.42&&profile.across>.26&&(w.mountDamage>=1.15||localLoad>29||shift>radius*.85))releaseWheel(w,worldNormal,Math.max(velocity,localLoad));
  }
 }
 function releaseWheel(w,normal,energy){
@@ -4032,18 +4160,26 @@ function releaseWheel(w,normal,energy){
  // disposing the loose wheel cannot invalidate materials still used by the car.
  const mats=new Map(),geos=new Map();p.traverse(n=>{if(n.geometry){if(!geos.has(n.geometry))geos.set(n.geometry,n.geometry.clone());n.geometry=geos.get(n.geometry)}if(n.material){if(!mats.has(n.material)){const m=n.material.clone();m.userData.apexOwnedMap=false;mats.set(n.material,m)}n.material=mats.get(n.material)}});
  p.scale.set(1,1,1);
- const inherited=tumble?tumble.v.clone():new T.Vector3(vx,airY||0,vz),side=new T.Vector3(Math.sign(p.position.x)||1,0,0).applyQuaternion(car.quaternion);
+ const inherited=tumble?tumble.v.clone():new T.Vector3(vx,airY||0,vz),side=new T.Vector3();
+ if(tumble)inherited.add(new T.Vector3().crossVectors(tumble.w,center.clone().sub(car.position)));
  // p is centered after attach: use the original world-space position relative to car for outward direction.
  side.copy(center).sub(car.position);side.y=0;if(side.lengthSq()<.001)side.copy(normal);side.normalize();
  const kick=Math.min(8,2+energy*.10),vel=inherited.multiplyScalar(.78).addScaledVector(normal,kick*.65).addScaledVector(side,kick*.7);
  vel.y=Math.max(.7,vel.y*.3)+Math.min(3,energy*.045);
  const rollingAxis=new T.Vector3(vel.z,0,-vel.x);if(rollingAxis.lengthSq()<.001)rollingAxis.set(1,0,0);rollingAxis.normalize();
- debris.push({o:loose,wheelDebris:true,age:0,dx:vel.x,dy:vel.y,dz:vel.z,axis:rollingAxis,spin:Math.hypot(vel.x,vel.z)/radius,floor:radius,assembly:true});
+ // This root belongs to the world, not to the car or the short-lived debris pool.
+ // Keep its velocity and collisions independent until the player repairs the car.
+ freeWheels.push({o:loose,age:0,dx:vel.x,dy:vel.y,dz:vel.z,axis:rollingAxis,floor:radius});
+ contactPatch?.userData.redraw?.();
  damage=clamp(damage+.035,0,1);el('repair').hidden=false;
 }
 function releasePanel(part,normal,energy){
  if(part.wheel){releaseWheel(part.wheel,normal,energy);return}
  const o=part.o;if(!part.detachable||!attachedToCar(o)||part.bounds.isEmpty())return;
+ if(part.lamp){
+  o.userData.lampFailed=true;
+  o.traverse(n=>{if(n.isSpotLight){n.intensity=0;n.visible=false}});
+ }
  o.updateWorldMatrix(true,true);const center=part.bounds.getCenter(new T.Vector3()).applyMatrix4(o.matrixWorld);
  o.traverse(n=>{if(n.material){const old=n.material;n.material=old.clone();n.material.onBeforeCompile=old.onBeforeCompile;n.material.customProgramCacheKey=old.customProgramCacheKey}});
  const loose=group(track);loose.position.copy(center);loose.updateMatrixWorld(true);loose.attach(o);
@@ -4119,9 +4255,40 @@ function recordSkids(){
  ribbon.attr.needsUpdate=true;ribbon.marks.geometry.setDrawRange(0,ribbon.count*6)}
  ribbon.previous=ends
 }
+function updateFreeWheels(dt){
+ for(const w of freeWheels){
+  // Independent wheel bodies keep moving after the chassis changes direction.
+  // Short substeps stop a fast wheel from passing through a wall or the ground.
+  const steps=Math.max(1,Math.min(5,Math.ceil(dt/.012))),step=dt/steps,p=w.o.position;
+  for(let i=0;i<steps;i++){
+   w.dy-=9.81*step;
+   p.x=clamp(p.x+w.dx*step,2-mapHalfX(),mapHalfX()-2);
+   p.z=clamp(p.z+w.dz*step,2-mapSize,mapSize-2);
+   p.y+=w.dy*step;
+   const hit=mapSolidContact(p.x,p.z,p.y-w.floor,w.floor*.82,w.floor*.82);
+   if(hit){
+    p.x+=hit[1]*(hit[0]+.015);p.z+=hit[2]*(hit[0]+.015);
+    const inward=w.dx*hit[1]+w.dz*hit[2];
+    if(inward<0){w.dx-=1.22*inward*hit[1];w.dz-=1.22*inward*hit[2]}
+   }
+   const travel=Math.hypot(w.dx,w.dz);
+   if(travel>.06){w.axis.set(w.dz,0,-w.dx).normalize();w.o.rotateOnWorldAxis(w.axis,travel*step/w.floor)}
+   w.o.updateMatrixWorld(true);
+   const ground=mapGround(p.x,p.z,p.y+w.floor),bottom=new T.Box3().setFromObject(w.o).min.y;
+   if(bottom<=ground+.012){
+    p.y+=ground+.012-bottom;
+    w.dy=w.dy< -2?-w.dy*.18:0;
+    // Rolling resistance is low enough to let a free tyre roll away.
+    const drag=Math.exp(-.60*step);w.dx*=drag;w.dz*=drag;
+   }else{const drag=Math.exp(-.09*step);w.dx*=drag;w.dz*=drag}
+  }
+  w.age+=dt;
+ }
+}
 function effects(dt,time){
  if(mode==='drive')recordSkids();
  const visible=mode==="drive";if(!visible)return;
+ updateFreeWheels(dt);
  flameTimer=Math.max(0,flameTimer-dt);for(const f of flames){f.visible=attachedToCar(f)&&!engineStopped()&&(spraying||flameTimer>0);f.scale.y=(spraying?1.5:.9)*(.65+Math.random()*.7)}
  let windAmount=clamp((Math.hypot(vx,vz)-10)/52+(spraying?.55:0),0,1);wind.visible=windAmount>.015;
  if(wind.visible){
@@ -4136,25 +4303,15 @@ function effects(dt,time){
   attr.needsUpdate=true
  }
  for(let i=debris.length-1;i>=0;i--){const d=debris[i];
-  if(d.wheelDebris){
-   d.age+=dt;if(d.age>=5){disposeTree(d.o);debris.splice(i,1);continue}
-   d.dy-=9.81*dt;const p=d.o.position;
-   p.x=clamp(p.x+d.dx*dt,2-mapHalfX(),mapHalfX()-2);p.z=clamp(p.z+d.dz*dt,2-mapSize,mapSize-2);p.y+=d.dy*dt;
-   const hit=mapSolidContact(p.x,p.z,p.y-d.floor,d.floor*.65,d.floor*.65);
-   if(hit){const vn=d.dx*hit[1]+d.dz*hit[2];p.x+=hit[1]*(hit[0]+.02);p.z+=hit[2]*(hit[0]+.02);if(vn<0){d.dx-=1.4*vn*hit[1];d.dz-=1.4*vn*hit[2]}}
-   const ground=mapGround(p.x,p.z,p.y);
-   if(p.y-d.floor<=ground){p.y=ground+d.floor;d.dy=d.dy<-.65?-d.dy*.34:0;d.dx*=Math.exp(-.60*dt);d.dz*=Math.exp(-.60*dt)}
-   const sp=Math.hypot(d.dx,d.dz);if(sp>.025){d.axis.set(d.dz,0,-d.dx).normalize();d.o.rotateOnWorldAxis(d.axis,sp*dt/d.floor)}
-   continue;
-  }
   d.age=(d.age||0)+dt;
   if(d.resting){if(d.assembly&&d.age>20){disposeTree(d.o);debris.splice(i,1)}continue;}
   d.dy-=9.81*dt;d.o.position.x=clamp(d.o.position.x+d.dx*dt,2-mapHalfX(),mapHalfX()-2);d.o.position.z=clamp(d.o.position.z+d.dz*dt,2-mapSize,mapSize-2);d.o.position.y+=d.dy*dt;
+  if(d.assembly){const wall=mapSolidContact(d.o.position.x,d.o.position.z,d.o.position.y-d.floor,Math.max(.05,d.floor*.5),Math.max(.05,d.floor*.5));if(wall){d.o.position.x+=wall[1]*(wall[0]+.012);d.o.position.z+=wall[2]*(wall[0]+.012);const incoming=d.dx*wall[1]+d.dz*wall[2];if(incoming<0){d.dx-=incoming*wall[1];d.dz-=incoming*wall[2]}}}
   if(d.axis)d.o.rotateOnWorldAxis(d.axis,d.spin*dt);else d.o.rotation.y+=d.spin*dt;
   d.o.updateMatrixWorld(true);
   const bottom=d.assembly?new T.Box3().setFromObject(d.o).min.y:d.o.position.y-d.floor;
   const ground=mapGround(d.o.position.x,d.o.position.z,d.o.position.y);
-  if(bottom<=ground+.012){d.o.position.y+=ground+.012-bottom;d.dx*=Math.exp(-8*dt);d.dz*=Math.exp(-8*dt);d.spin*=Math.exp(-9*dt);d.dy=d.dy<-.9?-d.dy*.12:0;
+  if(bottom<=ground+.012){d.o.position.y+=ground+.012-bottom;d.dx*=Math.exp(-8*dt);d.dz*=Math.exp(-8*dt);d.spin*=Math.exp(-9*dt);d.dy=0;
    if(Math.abs(d.dx)+Math.abs(d.dz)<.08&&d.dy===0){d.dx=d.dy=d.dz=d.spin=0;d.resting=true}}
  }
  puffTimer-=dt;
@@ -4247,7 +4404,10 @@ function verticalMotion(y,vy,ground,wasGrounded,dt,riseLimit=.85,maxRiseSpeed=6)
   const supportVy=(ground-y)/dt;
   if(supportVy>=fallVy-.20)return {y:ground,vy:clamp(supportVy,-12,maxRiseSpeed),grounded:true,landing:0};
  }
- if(free<=ground&&fallVy<=0&&ground<=y+riseLimit)return {y:ground,vy:0,grounded:true,landing:wasGrounded?0:-fallVy};
+ // An uphill deck can meet the tyres while they are still moving upward.
+ // Catch that crossing instead of letting the car pass through the road mesh.
+ const closingVy=(ground-y)/Math.max(dt,.001)-fallVy;
+ if(free<=ground&&closingVy>=0&&ground<=y+riseLimit)return {y:ground,vy:0,grounded:true,landing:wasGrounded?0:Math.max(0,-fallVy)};
  return {y:free,vy:fallVy,grounded:false,landing:0};
 }
 // APEX_SUSPENSION_V2: sprung body and individual wheel travel.
@@ -4351,6 +4511,28 @@ function driveStep(dt){
  const state=tyreDynamics({vx,vz,heading,yawRate,steer,slip,speed:initialSpeed},dt,{burnout,command:input,grip:grip*(cfg.tyre===3?1:[1.35,1.28,1.24,1,1.26][cfg.tyre]||1.26)*(1-.38*spinLoad),tyreIndex:cfg.tyre,wheelbase:halfL*1.32,drive:cfg.driveType,gas,hand,braking,speedDelta:speed-initialSpeed,grounded:groundedDrive,phantom:!!p.phantom,solarGrip:!!p.solarGrip&&onAsphalt()});
  ({vx,vz,heading,yawRate,steer,slip,speed}=state);
  let x=car.position.x+vx*dt,z=car.position.z+vz*dt;
+ // Check the swept path because fast cars can cross thin rails between frames.
+ if((activeMap==='city'||activeMap==='realcity')&&groundedDrive){
+  const ox=car.position.x,oz=car.position.z,travel=Math.hypot(x-ox,z-oz),samples=Math.min(64,Math.max(1,Math.ceil(travel/.65)));
+  for(let i=1;i<=samples;i++){
+   const t=i/samples,tx=ox+(x-ox)*t,tz=oz+(z-oz)*t;
+   const contact=mapSolidContact(tx,tz,car.position.y,halfW+halfL,halfW+halfL,heading);
+   if(!contact?.solid?.breakableRail)continue;
+   const rail=contact.solid,magnitude=Math.hypot(vx,vz),normalSpeed=Math.abs(vx*contact[1]+vz*contact[2]);
+   if(normalSpeed<.5)break;
+   if(magnitude*3.6>75){
+    breakBridgeRail(rail,contact[1],contact[2]);
+    const factor=Math.max(0,magnitude-70/3.6)/magnitude;
+    vx*=factor;vz*=factor;speed=vx*Math.sin(heading)+vz*Math.cos(heading);
+    damage=clamp(damage+.015,0,1);el('repair').hidden=false;
+   }else{
+    x=ox+(x-ox)*Math.max(0,(i-1)/samples);z=oz+(z-oz)*Math.max(0,(i-1)/samples);
+    const toward=vx*contact[1]+vz*contact[2];vx-=toward*contact[1];vz-=toward*contact[2];
+    speed=vx*Math.sin(heading)+vz*Math.cos(heading);
+   }
+   break;
+  }
+ }
  const xMax=mapHalfX()-.65-Math.abs(Math.cos(heading))*(halfW+.25)-Math.abs(Math.sin(heading))*(halfL+.25),zMax=mapSize-.65-Math.abs(Math.sin(heading))*(halfW+.25)-Math.abs(Math.cos(heading))*(halfL+.25);
   ({x,z}=panelContacts(x,z,dt));let nx=0,nz=0,along=0,strike=null,contactPatch=null,wallImpact=false,boundary=false;
   if(Math.abs(x)>xMax||Math.abs(z)>zMax){
@@ -4367,11 +4549,25 @@ function driveStep(dt){
      strike=new T.Vector3(clamp(lx,-halfW,halfW),Math.min(.65,(post.height||1.86)*.68),along);nx=ax*cs+az*sn;nz=-ax*sn+az*cs;x+=nx*(post.r-dist+.02);z+=nz*(post.r-dist+.02);break
    }
  }
-  if(!nx&&!nz&&activeMap!=="original"){const solid=mapSolidContact(x,z,car.position.y,Math.abs(Math.cos(heading))*halfW+Math.abs(Math.sin(heading))*halfL,Math.abs(Math.sin(heading))*halfW+Math.abs(Math.cos(heading))*halfL,heading);if(solid){nx=solid[1];nz=solid[2];contactPatch=solid[4];if(contactPatch)strike=new T.Vector3(...contactPatch.center);x+=nx*(solid[0]+.015);z+=nz*(solid[0]+.015);wallImpact=true}}
+ if(!nx&&!nz&&activeMap!=="original"){
+  const solid=mapSolidContact(x,z,car.position.y,Math.abs(Math.cos(heading))*halfW+Math.abs(Math.sin(heading))*halfL,Math.abs(Math.sin(heading))*halfW+Math.abs(Math.cos(heading))*halfL,heading);
+  if(solid){
+   const rail=solid.solid,approach=Math.abs(vx*solid[1]+vz*solid[2]),magnitude=Math.hypot(vx,vz);
+   if(rail?.breakableRail&&magnitude*3.6>75&&approach>.5){
+    breakBridgeRail(rail,solid[1],solid[2]);
+    const remaining=Math.max(0,magnitude-70/3.6),factor=magnitude?remaining/magnitude:0;
+    vx*=factor;vz*=factor;speed=vx*Math.sin(heading)+vz*Math.cos(heading);
+    damage=clamp(damage+.015,0,1);el('repair').hidden=false;
+   }else{
+    nx=solid[1];nz=solid[2];contactPatch=solid[4];if(contactPatch)strike=new T.Vector3(...contactPatch.center);
+    x+=nx*(solid[0]+.015);z+=nz*(solid[0]+.015);wallImpact=true;
+   }
+  }
+ }
  if(nx||nz){const norm=Math.hypot(nx,nz);nx/=norm;nz/=norm;const hit=Math.max(0,-vx*nx-vz*nz);
     car.position.set(x,car.position.y,z);car.rotation.y=heading;
     const phase=wallImpact&&groundedDrive&&hit>=5&&
-     (hit>=160||performance.now()-lastImpactAt>=130)&&{x,z,nx,nz,strike,hit,boundary,initialSpeed:speed,approachKmh:Math.hypot(vx,vz)*3.6,age:0,duration:wallCrushDuration(hit*3.6),travel:0,rebound:0};
+     (hit>=160||performance.now()-lastImpactAt>=130)&&{x,z,nx,nz,strike,hit,boundary,initialSpeed:speed,approachKmh:hit*3.6,age:0,duration:wallCrushDuration(hit*3.6),travel:0,rebound:0};
     if(phase){
      const side=nx*Math.cos(heading)-nz*Math.sin(heading),front=nx*Math.sin(heading)+nz*Math.cos(heading);
      phase.face=nx*x+nz*z-Math.abs(side)*halfW-Math.abs(front)*halfL;
@@ -4403,8 +4599,28 @@ function driveStep(dt){
    const supported=groundedDrive&&paved!==null&&Math.abs(paved-oldY)<roadRise;
    const roadY=supported?Math.max(baseGround,paved):nextGround;
    // Small steps between triangles are absorbed within tyre and suspension travel.
-   const vertical=keepAboveTerrain(supported?{y:roadY,vy:clamp((paved-(previousRoad??oldY))/dt,-12,6),grounded:true,landing:0}:
-    verticalMotion(oldY,airY,roadY,groundedDrive,dt,onDeck?Math.max(.85,step*2):.85,onDeck?12:6),x,z,roadY);
+   const oldDeck=continuousDeckAt(car.position.x,car.position.z),nextDeck=continuousDeckAt(x,z);
+   const onRamp=groundedDrive&&oldDeck!==null&&Math.abs(oldY-oldDeck)<.48;
+   const followsRamp=onRamp&&nextDeck!==null&&Math.abs(nextDeck-oldDeck)<Math.max(.18,step*.75);
+   const exitFloor=terrainGround(x,z),leavesRamp=onRamp&&nextDeck===null&&Math.abs(exitFloor-oldDeck)<.65;
+   // A changing incline can launch a fast car. A steady downhill grade cannot.
+   const ux=step>.001?vx/Math.hypot(vx,vz):0,uz=step>.001?vz/Math.hypot(vx,vz):0;
+   const prevSample=onRamp?continuousDeckAt(car.position.x-ux*2,car.position.z-uz*2):null;
+   const aheadSample=onRamp?continuousDeckAt(x+ux*2,z+uz*2):null;
+   const before=prevSample===null?terrainGround(car.position.x-ux*2,car.position.z-uz*2):prevSample;
+   const after=aheadSample===null?terrainGround(x+ux*2,z+uz*2):aheadSample;
+   const incoming=(oldDeck-before)/2,outgoing=(after-(nextDeck??exitFloor))/2;
+   // Launch at the crest, when the incline falls away. Launching at the foot
+   // of an uphill bridge puts the car underneath its rising deck next frame.
+   const crestDrop=incoming-outgoing;
+   const launch=onRamp&&followsRamp&&groundedDrive&&step>.03&&Math.hypot(vx,vz)*3.6>105&&
+    crestDrop>.075&&incoming>.04&&outgoing<incoming&&Math.abs(before-oldDeck)<2.8&&Math.abs(after-nextDeck)<2.8;
+   const jumpVy=launch?clamp(Math.hypot(vx,vz)*incoming,2,24):0;
+   const vertical=launch?{y:oldY+jumpVy*dt,vy:jumpVy,grounded:false,landing:0}:
+    followsRamp?{y:nextDeck,vy:clamp((nextDeck-oldDeck)/dt,-30,20),grounded:true,landing:0}:
+    leavesRamp&&Math.hypot(vx,vz)*3.6<105?{y:exitFloor,vy:0,grounded:true,landing:0}:
+    keepAboveTerrain(supported?{y:roadY,vy:clamp((paved-(previousRoad??oldY))/dt,-12,6),grounded:true,landing:0}:
+     verticalMotion(oldY,airY,roadY,groundedDrive,dt,onDeck||oldDeck!==null&&oldY>=oldDeck-.12&&oldY<oldDeck+4?Math.max(.85,step*.8):.85,onDeck?12:6),x,z,roadY);
   // In flight the body's roll and yaw keep evolving. A tilted landing enters rigid-body contact before snapping to the road.
   const wasAirborne=!groundedDrive;
   const noseStrike=wasAirborne&&vertical.landing>5.5&&car.rotation.x>.16;
@@ -4482,8 +4698,21 @@ function updateDriveCamera(dt,time){
  }
  camera.lookAt(lookPoint);camera.userData.driveFov=p.fov;
 }
+let mobilePaused=false;
+const pauseStyles=document.createElement('style');pauseStyles.textContent='#drive #back{display:none!important}html[data-mobile=true] #drive #back{display:block!important;z-index:10;top:8px;left:8px;padding:9px 13px;background:#17222ced}#apexPause{position:fixed;inset:0;z-index:30;background:#080b10b9;display:grid;place-items:center;backdrop-filter:blur(6px)}#apexPause[hidden]{display:none!important}#apexPause>div{width:min(360px,90vw);padding:22px;border-radius:16px;border:1px solid #ffffff44;background:#161d25;box-shadow:0 25px 80px #000b}#apexPause button{display:block;width:100%;margin:8px 0;min-height:48px}';document.head.append(pauseStyles);
+const pauseOverlay=document.createElement('div');pauseOverlay.id='apexPause';pauseOverlay.hidden=true;pauseOverlay.innerHTML='<div role="dialog" aria-modal="true" aria-label="Меню игры"><h2>Пауза</h2><button class="primary" id="apexContinue">Продолжить</button><button id="apexSound">Звук</button><button id="apexPhoto">Фоторежим</button><button id="apexGarage">Вернуться в гараж</button><button id="apexExit">Выйти в главное меню</button></div>';document.body.append(pauseOverlay);
+let apexPhoto=false;
+function openMobilePause(){if(mode!=='drive')return;mobilePaused=true;keys.clear();pauseOverlay.hidden=false;el('apexSound').textContent=soundEnabled?'Выключить звук':'Включить звук'}
+function closeMobilePause(){pauseOverlay.hidden=true;mobilePaused=false;lastTime=performance.now()}
+el('back').textContent='☰ Меню';el('apexContinue').onclick=closeMobilePause;el('apexSound').onclick=()=>{toggleSound();el('apexSound').textContent=soundEnabled?'Выключить звук':'Включить звук'};
+el('apexPhoto').onclick=()=>{apexPhoto=!apexPhoto;pauseOverlay.hidden=true;el('apexPhoto').textContent=apexPhoto?'Закрыть фоторежим':'Фоторежим';el('drive').querySelectorAll('button,.panel,.pilot,.drivehelp,.touch').forEach(n=>{if(n.id!=='back')n.style.visibility=apexPhoto?'hidden':''});el('back').textContent=apexPhoto?'Закрыть фото':'☰ Меню'};
+function leaveDrive(next){apexPhoto=false;el('drive').querySelectorAll('button,.panel,.pilot,.drivehelp,.touch').forEach(n=>n.style.visibility='');el('back').textContent='☰ Меню';el('apexPhoto').textContent='Фоторежим';closeMobilePause();showMode(next)}
+el('apexGarage').onclick=()=>leaveDrive('garage');
+el('apexExit').onclick=()=>leaveDrive('home');
+el('back').onclick=()=>{if(apexPhoto){el('apexPhoto').click();openMobilePause()}else openMobilePause()};
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='drive'){e.preventDefault();e.stopImmediatePropagation();if(apexPhoto)el('back').click();else if(mobilePaused)closeMobilePause();else openMobilePause()}},{capture:true});
 function frame(time){
- requestAnimationFrame(frame);if(aiBusy){lastTime=time;return}const elapsed=lastTime>0?Math.max(0,(time-lastTime)/1000):0;let dt=Math.min(elapsed||.016,.05);lastTime=time;tickWorldClock(elapsed);
+ requestAnimationFrame(frame);if(mobilePaused){lastTime=time;return}if(aiBusy){lastTime=time;return}const elapsed=lastTime>0?Math.max(0,(time-lastTime)/1000):0;let dt=Math.min(elapsed||.016,.05);lastTime=time;tickWorldClock(elapsed);
   if(mode==="drive"){
   const raceDt=dt,slowDt=Math.min(dt,impactSlowLeft);
   impactSlowLeft-=slowDt;dt-=slowDt*.38;
@@ -4493,7 +4722,13 @@ function frame(time){
  updateDriveCamera(dt,time);
  advanceWorld();el("speed").textContent=Math.round(Math.abs(speed)*3.6);el("gear").textContent=speed<-.08?"R":Math.abs(speed)<.08?"N":gear+" / "+perf.gears
  }else{camera.up.set(0,1,0);camera.near=.08;if(!drag&&(showcaseMode||time/1000-lastDrag>2))viewAngle+=dt*(showcaseMode?.15:mode==="home"?.047:.085);orbitCamera(dt)}
-  betaTick(dt);scrapeLevel+=(scrapeTarget-scrapeLevel)*(1-Math.exp(-dt*13));flushDents();advanceCrushAnimation(elapsed||.016);animateDoors(dt);effects(dt,time);audioFrame();const targetFov=mode==="drive"?(camera.userData.driveFov||55)+(spraying?5:0):39;camera.fov+=(targetFov-camera.fov)*(1-Math.exp(-dt*4));camera.updateProjectionMatrix();
+  betaTick(dt);scrapeLevel+=(scrapeTarget-scrapeLevel)*(1-Math.exp(-dt*13));flushDents();advanceCrushAnimation(elapsed||.016);
+  // Place visible fractures on the final, crushed surface rather than on the
+  // original panel positions that may move during the crumple animation.
+  if(!dentJobs.length&&!crushAnimations.size&&pendingBodyCracks.length){
+   for(const hit of pendingBodyCracks.splice(0,3))if(hit.root===car)paintBodyImpactCracks(hit.center,hit.normal,hit.severity,hit.patch);
+  }
+  animateDoors(dt);effects(dt,time);audioFrame();const targetFov=mode==="drive"?(camera.userData.driveFov||55)+(spraying?5:0):39;camera.fov+=(targetFov-camera.fov)*(1-Math.exp(-dt*4));camera.updateProjectionMatrix();
  if(mode==="drive"){waterFrame(dt,time);el("revs").textContent=Math.round(rpm)+" RPM";el("rpmBar").style.width=100*rpm/perf.limit+"%";el("temp").textContent=Math.round(heat)+" °C";el("mechanicalHUD").textContent=mechanicalStatus();el("integrity").textContent="Кузов "+Math.round((1-damage)*100)+"%";el("boostHUD").textContent=(perf.phantom?"ULTRA N₂O ×3 ":"N₂O ")+nitro.toFixed(1)+" с"+(spraying?" · АКТИВНО":"")}
  skyDome.position.copy(camera.position);contactPatch.visible=!submerged;contactPatch.position.set(car.position.x,mode==='drive'?mapGround(car.position.x,car.position.z,car.position.y)+.026:.008,car.position.z);contactPatch.rotation.set(-Math.PI/2,0,heading);contactPatch.scale.set(halfW*2.75,halfL*2.55,1);contactPatch.material.opacity=.88/(1+Math.max(0,car.position.y)*1.8);
  drawGolden(dt);updateInspection(time)
@@ -4540,7 +4775,7 @@ el("modalApp").onclick=()=>{el("choice").hidden=true;el("platforms").hidden=fals
 document.querySelectorAll("[data-system]").forEach(button=>button.onclick=()=>{const platform=button.dataset.system,base="https://github.com/sustavdima95-svg/apex-garage-3d/releases/latest/download/";el("downloadNotice").hidden=true;if(platform==="android"||platform==="ios"){
   const wrap=el("message");wrap.replaceChildren();
   if(platform==="android"){
-   wrap.textContent="Android: скачай APK версии 1.8.4 с GitHub Releases (может потребоваться разрешить установку из браузера). ";
+   wrap.textContent="Android: скачай APK версии 1.8.5 с GitHub Releases (может потребоваться разрешить установку из браузера). ";
    const a=document.createElement("a");a.href=base+"ApexGarage3D-android.apk";a.textContent="Скачать Android APK";wrap.append(a)
   }else{
    wrap.textContent="iPhone: открой эту страницу в Safari, выбери «Поделиться» → «На экран Домой». Игра появится отдельной иконкой без панели браузера. Для сборки в Xcode: ";

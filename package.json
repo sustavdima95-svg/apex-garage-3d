@@ -1,11 +1,13 @@
 {
   "name": "apex-garage-3d",
-  "version": "1.8.4",
+  "version": "1.8.5",
   "description": "Apex Garage 3D browser and desktop game",
   "main": "main.cjs",
   "author": "Apex Garage",
   "license": "MIT",
-  "scripts": { "build": "electron-builder" },
+  "scripts": {
+    "build": "electron-builder"
+  },
   "devDependencies": {
     "electron": "^33.4.11",
     "electron-builder": "^25.1.8"
@@ -14,10 +16,45 @@
     "appId": "com.apexgarage.game",
     "productName": "ApexGarage3D",
     "artifactName": "ApexGarage3D-${os}-${arch}.${ext}",
-    "files": [ "index.html", "main.cjs", "package.json" ],
-    "directories": { "output": "release" },
-    "win": { "target": [ { "target": "zip", "arch": [ "x64" ] } ] },
-    "mac": { "target": [ { "target": "zip", "arch": [ "x64", "arm64" ] } ], "identity": null },
-    "linux": { "target": [ { "target": "AppImage", "arch": [ "x64" ] } ] }
+    "files": [
+      "index.html",
+      "main.cjs",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "identity": null
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
   }
 }

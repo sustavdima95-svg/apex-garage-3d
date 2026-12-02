@@ -12,7 +12,7 @@ struct GameView: UIViewRepresentable {
   let config=WKWebViewConfiguration()
   config.websiteDataStore = .default()
   config.allowsInlineMediaPlayback = true
-  config.applicationNameForUserAgent = "ApexGarageMobile/1.8.3"
+  config.applicationNameForUserAgent = "ApexGarageMobile/1.8.5"
   let view=WKWebView(frame: .zero, configuration: config)
   view.backgroundColor = UIColor(red: 16/255, green: 21/255, blue: 27/255, alpha: 1)
   view.isOpaque = false
