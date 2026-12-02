@@ -13,7 +13,7 @@ on:
       - .github/workflows/desktop.yml
   workflow_dispatch:
 concurrency:
-  group: apex-1851-release
+  group: apex-190-release
   cancel-in-progress: true
 permissions:
   contents: write
@@ -71,6 +71,10 @@ jobs:
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' -type f | sort -V | tail -1)"
           test -n "$SDKMANAGER"
           "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Sync game into Android assets
+        run: |
+          mkdir -p mobile/android/ApexGarage3D/app/src/main/assets/www
+          cp index.html mobile/android/ApexGarage3D/app/src/main/assets/www/index.html
       - name: Build installable Android APK
         working-directory: mobile/android/ApexGarage3D
         run: gradle :app:assembleDebug --no-daemon
@@ -87,6 +91,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Sync game into iOS resources
+        run: cp index.html mobile/ios/ApexGarage3D/ApexGarage3D/index.html
       - name: Build iOS Simulator game
         run: xcodebuild -project mobile/ios/ApexGarage3D/ApexGarage3D.xcodeproj -scheme ApexGarage3D -sdk iphonesimulator -configuration Release CODE_SIGNING_ALLOWED=NO -derivedDataPath "$RUNNER_TEMP/apex-ios" build
       - name: Package iOS Xcode project source
@@ -109,17 +115,17 @@ jobs:
           pattern: apex-*
           path: collected
           merge-multiple: true
-      - name: Publish 1.8.5.1 assets
+      - name: Publish 1.9.0 assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$(find collected -maxdepth 1 -type f | wc -l)" -eq 6
-          title="Apex Garage 3D 1.8.5.1 — Bridge physics and mobile improvements"
-          notes_file="RELEASE_NOTES_1.8.5.1.md"
-          if gh release view v1.8.5.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload v1.8.5.1 collected/* --clobber --repo "$GITHUB_REPOSITORY"
-            gh release edit v1.8.5.1 --latest --title "$title" --notes-file "$notes_file" --repo "$GITHUB_REPOSITORY"
+          title="Apex Garage 3D 1.9.0 — Track editor and physics improvements"
+          notes_file="RELEASE_NOTES_1.9.0.md"
+          if gh release view v1.9.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.9.0 collected/* --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit v1.9.0 --latest --title "$title" --notes-file "$notes_file" --repo "$GITHUB_REPOSITORY"
           else
-            gh release create v1.8.5.1 collected/* --target "$GITHUB_SHA" --latest --title "$title" --notes-file "$notes_file" --repo "$GITHUB_REPOSITORY"
+            gh release create v1.9.0 collected/* --target "$GITHUB_SHA" --latest --title "$title" --notes-file "$notes_file" --repo "$GITHUB_REPOSITORY"
           fi
