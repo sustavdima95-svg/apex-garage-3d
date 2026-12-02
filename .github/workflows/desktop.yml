@@ -13,7 +13,7 @@ on:
       - .github/workflows/desktop.yml
   workflow_dispatch:
 concurrency:
-  group: apex-185-release
+  group: apex-1851-release
   cancel-in-progress: true
 permissions:
   contents: write
@@ -109,17 +109,17 @@ jobs:
           pattern: apex-*
           path: collected
           merge-multiple: true
-      - name: Publish 1.8.5 assets
+      - name: Publish 1.8.5.1 assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$(find collected -maxdepth 1 -type f | wc -l)" -eq 6
-          title="Apex Garage 3D 1.8.5 — Bridge physics and mobile improvements"
-          notes_file="RELEASE_NOTES_1.8.5.md"
-          if gh release view v1.8.5 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload v1.8.5 collected/* --clobber --repo "$GITHUB_REPOSITORY"
-            gh release edit v1.8.5 --latest --title "$title" --notes-file "$notes_file" --repo "$GITHUB_REPOSITORY"
+          title="Apex Garage 3D 1.8.5.1 — Bridge physics and mobile improvements"
+          notes_file="RELEASE_NOTES_1.8.5.1.md"
+          if gh release view v1.8.5.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.8.5.1 collected/* --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit v1.8.5.1 --latest --title "$title" --notes-file "$notes_file" --repo "$GITHUB_REPOSITORY"
           else
-            gh release create v1.8.5 collected/* --target "$GITHUB_SHA" --latest --title "$title" --notes-file "$notes_file" --repo "$GITHUB_REPOSITORY"
+            gh release create v1.8.5.1 collected/* --target "$GITHUB_SHA" --latest --title "$title" --notes-file "$notes_file" --repo "$GITHUB_REPOSITORY"
           fi
