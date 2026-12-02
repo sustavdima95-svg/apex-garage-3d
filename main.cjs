@@ -5,7 +5,7 @@ const releasesPage = "https://github.com/sustavdima95-svg/apex-garage-3d/release
 const releaseApi = "https://api.github.com/repos/sustavdima95-svg/apex-garage-3d/releases/latest";
 
 function newerVersion(tag, installed) {
-  const parse = value => /^v?(\d+)\.(\d+)\.(\d+)$/.exec(value)?.slice(1).map(Number);
+  const parse = value => { const m = /^v?(\d+)\.(\d+)\.(\d+)(?:[.+](\d+))?$/.exec(value); return m ? [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4] || 0)] : null; };
   const latest = parse(tag), current = parse(installed);
   if (!latest || !current) return false;
   for (let i = 0; i < latest.length; i++) {
